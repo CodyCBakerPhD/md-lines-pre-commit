@@ -2,6 +2,10 @@
 
 ## Upcoming
 
+### 🐛 Bug Fix
+
+- An ellipsis no longer counts as the end of a sentence. ([#10](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/10))
+
 ## v0.1.0
 
 ### 🚀 Enhancement
