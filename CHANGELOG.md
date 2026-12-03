@@ -2,6 +2,10 @@
 
 ## Upcoming
 
+### 🐛 Bug Fix
+
+- Step numbers with a letter, like `4a.`, no longer count as the end of a sentence. ([#9](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/9))
+
 ## v0.1.0
 
 ### 🚀 Enhancement
