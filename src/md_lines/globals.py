@@ -108,7 +108,7 @@ BOUNDARY_RE = re.compile(r"[.!?]+[\"')\]*_`\u2019\u201d]*(\s+)")
 BOLD_LABEL_RE = re.compile(r"(\*\*|__)(?:(?![.!?]\s)[^*_])+(\*\*|__)[.!?]?[\"')\]\u2019\u201d]*")
 DOTTED_ABBREVIATION_RE = re.compile(r"(?:[^\W\d_]\.){2,}")
 INITIAL_RE = re.compile(r"[^\W\d_]\.")
-ENUMERATOR_RE = re.compile(r"\W*\d+[.)]")
+ENUMERATOR_RE = re.compile(r"\W*\d+[A-Za-z]?[.)]")
 
 # Inline constructs whose punctuation never ends a sentence. Each is masked with characters
 # of the same length so that positions in the masked text match the original.

@@ -160,6 +160,7 @@ def test_closing_quotes_and_parentheses_after_punctuation():
 def test_enumerator_at_line_start_is_not_a_sentence():
     assert fix("1. Not a list item because of the\\\nescape. Done.\n") != ""
     assert split_sentences(text="3. Item text. Second.") == ["3. Item text.", "Second."]
+    assert split_sentences(text="4a. Item text. Second.") == ["4a. Item text.", "Second."]
 
 
 def test_lowercase_after_period_does_not_split():
