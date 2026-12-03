@@ -152,6 +152,16 @@ def test_bold_label_and_unbalanced_markup_do_not_split():
     )
 
 
+@pytest.mark.parametrize("brackets", ["()", "[]"])
+def test_bracket_opened_on_the_previous_line_does_not_prevent_splits(brackets):
+    opener, closer = brackets
+    text = f"Write it to a file {opener}e.g.\n`a.tex`{closer} and include it. Wire it in. Done.\n"
+    assert fix(text) == (
+        f"Write it to a file {opener}e.g.\n"
+        f"`a.tex`{closer} and include it.\nWire it in.\nDone.\n"
+    )
+
+
 def test_closing_quotes_and_parentheses_after_punctuation():
     assert fix('He said "Go." Then left.\n') == 'He said "Go."\nThen left.\n'
     assert fix("It works (mostly). Really.\n") == "It works (mostly).\nReally.\n"
