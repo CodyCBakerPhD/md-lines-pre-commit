@@ -11,6 +11,8 @@ The data model (Options, Problem, Result, Paragraph) is generated from the LinkM
 
 import re
 
+import markdown_it.token
+
 from . import globals as g
 from .models import Options, Paragraph, Problem, Result
 
@@ -83,6 +85,22 @@ def _front_matter_length(lines: list[str], /) -> int:
     return 0
 
 
+def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> None:
+    """Raise ValueError if a fenced code block ends early, leaving code to be read as prose.
+
+    This happens when a line is indented less than the list item that holds the block. A block
+    without a closing fence that runs to the end of the file is valid Markdown.
+    """
+    start, end = token.map
+    is_closed = end - start == token.content.count("\n") + 2
+    following = next((index for index in range(end, len(lines)) if lines[index].strip()), None)
+    if not is_closed and following is not None:
+        raise ValueError(
+            f"line {start + 1}: code block ends before line {following + 1} "
+            "without a closing fence, check the indentation there"
+        )
+
+
 def _paragraphs(lines: list[str], /) -> list[Paragraph]:
     skip = _front_matter_length(lines)
     source = "\n".join([""] * skip + lines[skip:]) + "\n"
@@ -95,6 +113,8 @@ def _paragraphs(lines: list[str], /) -> list[Paragraph]:
             list_depth += 1
         elif token.type in ("bullet_list_close", "ordered_list_close"):
             list_depth -= 1
+        elif token.type == "fence":
+            _check_code_block(token=token, lines=lines)
         elif token.type == "paragraph_open" and token.map:
             start, end = token.map
             paragraphs.append(
