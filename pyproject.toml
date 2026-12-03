@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "md-lines-pre-commit"
-version = "0.1.0"
+version = "0.1.1"
 description = "pre-commit hook that puts each Markdown sentence on its own line"
 readme = "README.md"
 requires-python = ">=3.13"
