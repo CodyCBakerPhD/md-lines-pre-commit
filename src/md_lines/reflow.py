@@ -48,7 +48,7 @@ def split_sentences(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> list[
         chunk = masked[start : match.start(1)]
         if chunk.count("**") % 2 or chunk.count("__") % 2:
             continue
-        if chunk.count("[") != chunk.count("]") or chunk.count("(") != chunk.count(")"):
+        if chunk.count("[") > chunk.count("]") or chunk.count("(") > chunk.count(")"):
             continue
         if g.BOLD_LABEL_RE.fullmatch(chunk.strip()):
             continue

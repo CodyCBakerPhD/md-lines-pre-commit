@@ -2,6 +2,10 @@
 
 ## Upcoming
 
+### 🐛 Bug Fix
+
+- A bracket opened on the previous line no longer keeps the rest of the line from being split. ([#8](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/8))
+
 ## v0.1.0
 
 ### 🚀 Enhancement
