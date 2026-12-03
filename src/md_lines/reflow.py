@@ -45,6 +45,8 @@ def split_sentences(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> list[
         following = masked[match.end()]
         if not (following.isupper() or following.isdigit() or following in g.OPENERS):
             continue
+        if match.group().rstrip().rstrip(g.TRAILING_CLOSERS) == "...":
+            continue
         chunk = masked[start : match.start(1)]
         if chunk.count("**") % 2 or chunk.count("__") % 2:
             continue
