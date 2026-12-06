@@ -50,6 +50,8 @@ Markdown's block structure comes from a CommonMark parser ([markdown-it-py](http
 
 Sentence ends are not detected inside inline code, link destinations, autolinks, inline HTML, bare URLs or `$math$`, nor after common abbreviations (`e.g.`, `etc.`, `Fig.`, `Dr.`, months and so on), initials (`J. Smith`), dotted abbreviations (`U.S.`), an ellipsis (`...`) or an enumerator at the start of a line (`1.`, `4a.` or `#.`).
 A bold lead-in such as `**Note.**` stays attached to the sentence it introduces, and no split happens inside unbalanced bold markers, brackets or parentheses.
+A parenthetical that ends the line, such as `(#1)` or `([#1](https://example.com/pull/1))`, stays with the sentence before it.
+It goes on its own line only when it is a sentence itself, ending in `.`, `!` or `?` like `(See the docs.)`.
 
 ## reStructuredText
 

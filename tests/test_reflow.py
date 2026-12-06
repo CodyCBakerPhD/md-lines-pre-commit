@@ -162,6 +162,35 @@ def test_bracket_opened_on_the_previous_line_does_not_prevent_splits(brackets):
     )
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        pytest.param(
+            "Added a feature. ([#1](https://example.com/pull/1))",
+            ["Added a feature. ([#1](https://example.com/pull/1))"],
+            id="link",
+        ),
+        pytest.param("Added a feature. (#1)", ["Added a feature. (#1)"], id="plain"),
+        pytest.param("One. Two. (#1)", ["One.", "Two. (#1)"], id="after-the-last-sentence"),
+        pytest.param("One. (Version 1.2)", ["One. (Version 1.2)"], id="period-inside"),
+        pytest.param("One. (A (nested) aside)", ["One. (A (nested) aside)"], id="nested"),
+        pytest.param("One. (See the docs.)", ["One.", "(See the docs.)"], id="sentence"),
+        pytest.param("One. (*Really?*)", ["One.", "(*Really?*)"], id="emphasized-sentence"),
+        pytest.param("One. (#1) Two.", ["One.", "(#1) Two."], id="followed-by-a-sentence"),
+        pytest.param("One. (#1) (#2)", ["One.", "(#1) (#2)"], id="two-groups"),
+    ],
+)
+def test_trailing_parenthetical_stays_unless_it_is_a_sentence(text, expected):
+    assert split_sentences(text=text) == expected
+
+
+def test_trailing_parenthetical_stays_in_split_list_items():
+    text = "- Added a feature. It works. ([#1](https://example.com/pull/1))\n"
+    assert fix(text, split_lists=True) == (
+        "- Added a feature.\n  It works. ([#1](https://example.com/pull/1))\n"
+    )
+
+
 def test_closing_quotes_and_parentheses_after_punctuation():
     assert fix('He said "Go." Then left.\n') == 'He said "Go."\nThen left.\n'
     assert fix("It works (mostly). Really.\n") == "It works (mostly).\nReally.\n"

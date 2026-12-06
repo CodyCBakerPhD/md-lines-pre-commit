@@ -165,6 +165,11 @@ def test_enumerator_at_line_start_is_not_a_sentence():
     ]
 
 
+def test_trailing_parenthetical_reference_stays():
+    text = "Added a feature. (`#1 <https://example.com/pull/1>`_)\n"
+    assert fix(text) == text
+
+
 def test_literal_block_marker_stays_on_the_last_sentence():
     text = "First one. Then code::\n\n    x = 1. Y\n"
     assert fix(text) == "First one.\nThen code::\n\n    x = 1. Y\n"

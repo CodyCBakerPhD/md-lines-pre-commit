@@ -47,6 +47,28 @@ def _starts_sentence(*, masked: str, position: int, markup: g.Markup) -> bool:
     return markup == "rst" and g.RST_SENTENCE_START_RE.match(masked, position) is not None
 
 
+def _is_trailing_parenthetical(rest: str, /) -> bool:
+    """Whether ``rest`` is one parenthetical group that holds no sentence, like ``(#1)``.
+
+    A parenthetical sentence such as ``(See the docs.)`` ends with its own punctuation.
+    """
+    if not rest.startswith("("):
+        return False
+    group = rest.rstrip()
+    if not group.endswith(")"):
+        return False
+    depth = 0
+    for character in group[:-1]:
+        depth += {"(": 1, ")": -1}.get(character, 0)
+        if depth == 0:
+            return False
+    if depth != 1:
+        return False
+    inside = group[1:-1].rstrip().rstrip(g.TRAILING_CLOSERS)
+    is_sentence = inside.endswith((".", "!", "?"))
+    return not is_sentence
+
+
 def split_sentences(
     *, text: str, options: Options = g.DEFAULT_OPTIONS, markup: g.Markup = "markdown"
 ) -> list[str]:
@@ -59,6 +81,8 @@ def split_sentences(
         if match.end() >= len(masked):
             break
         if not _starts_sentence(masked=masked, position=match.end(), markup=markup):
+            continue
+        if _is_trailing_parenthetical(masked[match.end() :]):
             continue
         if match.group().rstrip().rstrip(g.TRAILING_CLOSERS) == "...":
             continue
