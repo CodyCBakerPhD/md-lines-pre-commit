@@ -22,8 +22,6 @@ The quick brown fox jumps over the lazy dog. The dog, unimpressed, rolls
 over and goes back to sleep. The fox moves on.
 ```
 
-## Usage
-
 Add the hook to your `.pre-commit-config.yaml`:
 
 ```yaml
