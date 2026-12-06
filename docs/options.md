@@ -26,5 +26,3 @@ Pass options through pre-commit with `args`:
 | 0 | Nothing needed changing. |
 | 1 | Files were rewritten, or would be with `--check`. |
 | 2 | A file could not be read, or one of its fenced code blocks ends early. See [cut-off-code-block](rules/cut-off-code-block.md). |
-
-Tests: {test}`test_cli.py::test_clean_file_exits_zero`, {test}`test_cli.py::test_rewrites_and_exits_one`, {test}`test_cli.py::test_check_mode_does_not_write`, {test}`test_cli.py::test_missing_file_exits_two`
