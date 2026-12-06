@@ -157,6 +157,20 @@ def test_closing_quotes_and_parentheses_after_punctuation():
     assert fix("It works (mostly). Really.\n") == "It works (mostly).\nReally.\n"
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Wait... What now? Yes.\n", "Wait... What now?\nYes.\n"),
+        ('Rendered as *"... A.B. (lead)"* here.\n', 'Rendered as *"... A.B. (lead)"* here.\n'),
+        ("It trails off.... Then it ends.\n", "It trails off....\nThen it ends.\n"),
+        ("Really...? Yes.\n", "Really...?\nYes.\n"),
+        ("Wait...\nThis is a new sentence.\n", "Wait...\nThis is a new sentence.\n"),
+    ],
+)
+def test_ellipsis_neither_splits_nor_joins(text, expected):
+    assert fix(text) == expected
+
+
 def test_enumerator_at_line_start_is_not_a_sentence():
     assert fix("1. Not a list item because of the\\\nescape. Done.\n") != ""
     assert split_sentences(text="3. Item text. Second.") == ["3. Item text.", "Second."]
