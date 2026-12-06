@@ -2,15 +2,15 @@
 
 A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`) or reStructuredText (`.rst`/`.rest`) file on its own line.
 
-Wrapped sentences are joined back onto one line, and lines that hold several sentences are split.
+- Wrapped sentences are joined back onto one line.
+- Lines that hold several sentences are split.
+- Everything that is not prose stays exactly as it is.
+
 Diffs and reviews then work sentence by sentence.
-Everything that is not prose stays exactly as it is.
 
 ```{example}
-:output:
-Diffs and reviews then work sentence
-by sentence. Everything that is not prose
-stays exactly as it is.
+The quick brown fox jumps over the lazy dog. The dog, unimpressed, rolls
+over and goes back to sleep. The fox moves on.
 ```
 
 ## Usage
