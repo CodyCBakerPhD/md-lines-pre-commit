@@ -52,4 +52,17 @@ The tests job uploads coverage to [Codecov](https://codecov.io/gh/CodyCBakerPhD/
 
 ## Exit status
 
-`sentence-lines` exits 0 when nothing needed changing, 1 when files were (or in `--check` mode would be) rewritten, and 2 when a file could not be read or one of its fenced code blocks ends early.
+`sentence-lines` exits 0 when nothing needed changing, 1 when files were (or in `--check` mode would be) rewritten, and 2 when a file could not be read, its name does not end in a supported suffix, or one of its fenced code blocks ends early.
+
+## To do
+
+- Bring back a `--markup` flag that reads every file as one markup, whatever its suffix.
+  For now the markup comes from the suffix alone, and any other file is an error.
+  The flag would cover files such as plain `.txt` files, for example:
+
+  ```sh
+  sentence-lines --markup markdown some_text_file.txt
+  ```
+
+  Such files reach the hook through pre-commit only with both a `files` pattern and a `types_or` override in the hook's configuration.
+  The library already takes the markup as `reflow(..., markup=...)`, so only the command needs the flag.

@@ -5,10 +5,9 @@ import collections.abc
 import difflib
 import pathlib
 import sys
-import typing
 
 from ._version import __version__
-from .globals import DEFAULT_ABBREVIATIONS, RST_SUFFIXES, Markup
+from .globals import DEFAULT_ABBREVIATIONS, SUFFIX_MARKUPS, Markup
 from .models import Options
 from .reflow import reflow
 
@@ -23,14 +22,10 @@ def _build_parser() -> argparse.ArgumentParser:
             "that needed changes are rewritten and the exit status is 1, as pre-commit expects."
         ),
     )
-    parser.add_argument("files", nargs="*", help="Markdown or reStructuredText files to check")
     parser.add_argument(
-        "--markup",
-        choices=typing.get_args(Markup),
-        help=(
-            "read every file as this markup "
-            "(default: reStructuredText for .rst and .rest files, Markdown otherwise)"
-        ),
+        "files",
+        nargs="*",
+        help="Markdown (.md, .markdown) or reStructuredText (.rst, .rest) files to check",
     )
     parser.add_argument("--check", action="store_true", help="only report, do not rewrite any file")
     parser.add_argument(
@@ -95,7 +90,12 @@ def _options_from(args: argparse.Namespace, /) -> Options:
 
 
 def _markup_of(path: str, /) -> Markup:
-    markup: Markup = "rst" if pathlib.PurePath(path).suffix.lower() in RST_SUFFIXES else "markdown"
+    """The markup of a file, from its suffix. Raise ValueError for an unsupported suffix."""
+    suffix = pathlib.PurePath(path).suffix.lower()
+    if suffix not in SUFFIX_MARKUPS:
+        supported = ", ".join(list(SUFFIX_MARKUPS)[:-1]) + " or " + list(SUFFIX_MARKUPS)[-1]
+        raise ValueError(f"unsupported file type, expected a name ending in {supported}")
+    markup = SUFFIX_MARKUPS[suffix]
     return markup
 
 
@@ -119,8 +119,9 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
     errors = 0
     for path in args.files:
         try:
+            markup = _markup_of(path)
             original = _read(path)
-            result = reflow(text=original, options=options, markup=args.markup or _markup_of(path))
+            result = reflow(text=original, options=options, markup=markup)
         except (OSError, ValueError) as error:
             print(f"{path}: {error}", file=sys.stderr)
             errors += 1

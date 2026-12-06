@@ -77,19 +77,28 @@ AS_MARKDOWN = "term Definition one.\nTwo.\n"
 
 
 @pytest.mark.parametrize(
-    ("name", "args", "expected"),
+    ("name", "expected"),
     [
-        ("a.rst", [], AS_RST),
-        ("a.REST", [], AS_RST),
-        ("a.md", [], AS_MARKDOWN),
-        ("a.txt", ["--markup", "rst"], AS_RST),
-        ("a.rst", ["--markup", "markdown"], AS_MARKDOWN),
+        ("a.rst", AS_RST),
+        ("a.REST", AS_RST),
+        ("a.md", AS_MARKDOWN),
+        ("a.markdown", AS_MARKDOWN),
     ],
 )
-def test_markup_follows_the_suffix_unless_given(tmp_path, name, args, expected):
+def test_markup_follows_the_suffix(tmp_path, name, expected):
     path = write(tmp_path, name, DEFINITION)
-    assert main([*args, str(path)]) == 1
+    assert main([str(path)]) == 1
     assert path.read_text() == expected
+
+
+@pytest.mark.parametrize("name", ["a.txt", "README"])
+def test_unsupported_suffix_is_an_error(tmp_path, capsys, name):
+    path = write(tmp_path, name, DEFINITION)
+    other = write(tmp_path, "other.md", "One. Two.\n")
+    assert main([str(path), str(other)]) == 2
+    assert path.read_text() == DEFINITION
+    assert other.read_text() == "One.\nTwo.\n"
+    assert f"{path}: unsupported file type" in capsys.readouterr().err
 
 
 def test_missing_file_exits_two(tmp_path, capsys):
