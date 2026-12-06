@@ -152,14 +152,39 @@ def test_bold_label_and_unbalanced_markup_do_not_split():
     )
 
 
+@pytest.mark.parametrize("brackets", ["()", "[]"])
+def test_bracket_opened_on_the_previous_line_does_not_prevent_splits(brackets):
+    opener, closer = brackets
+    text = f"Write it to a file {opener}e.g.\n`a.tex`{closer} and include it. Wire it in. Done.\n"
+    assert fix(text) == (
+        f"Write it to a file {opener}e.g.\n"
+        f"`a.tex`{closer} and include it.\nWire it in.\nDone.\n"
+    )
+
+
 def test_closing_quotes_and_parentheses_after_punctuation():
     assert fix('He said "Go." Then left.\n') == 'He said "Go."\nThen left.\n'
     assert fix("It works (mostly). Really.\n") == "It works (mostly).\nReally.\n"
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Wait... What now? Yes.\n", "Wait... What now?\nYes.\n"),
+        ('Rendered as *"... A.B. (lead)"* here.\n', 'Rendered as *"... A.B. (lead)"* here.\n'),
+        ("It trails off.... Then it ends.\n", "It trails off....\nThen it ends.\n"),
+        ("Really...? Yes.\n", "Really...?\nYes.\n"),
+        ("Wait...\nThis is a new sentence.\n", "Wait...\nThis is a new sentence.\n"),
+    ],
+)
+def test_ellipsis_neither_splits_nor_joins(text, expected):
+    assert fix(text) == expected
+
+
 def test_enumerator_at_line_start_is_not_a_sentence():
     assert fix("1. Not a list item because of the\\\nescape. Done.\n") != ""
     assert split_sentences(text="3. Item text. Second.") == ["3. Item text.", "Second."]
+    assert split_sentences(text="4a. Item text. Second.") == ["4a. Item text.", "Second."]
 
 
 def test_lowercase_after_period_does_not_split():

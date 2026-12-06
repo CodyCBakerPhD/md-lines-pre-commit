@@ -127,7 +127,7 @@ BOUNDARY_RE = re.compile(r"[.!?]+[\"')\]*_`\u2019\u201d]*(\s+)")
 BOLD_LABEL_RE = re.compile(r"(\*\*|__)(?:(?![.!?]\s)[^*_])+(\*\*|__)[.!?]?[\"')\]\u2019\u201d]*")
 DOTTED_ABBREVIATION_RE = re.compile(r"(?:[^\W\d_]\.){2,}")
 INITIAL_RE = re.compile(r"[^\W\d_]\.")
-ENUMERATOR_RE = re.compile(r"\W*(?:\d+|#)[.)]")
+ENUMERATOR_RE = re.compile(r"\W*(?:\d+[A-Za-z]?|#)[.)]")
 # In reStructuredText a sentence may also begin with an interpreted text role or a substitution
 # reference. The role name follows docutils' definition of a simple reference name.
 RST_SENTENCE_START_RE = re.compile(

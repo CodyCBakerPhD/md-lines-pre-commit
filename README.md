@@ -44,10 +44,11 @@ Within a paragraph:
 - Hard line breaks (two trailing spaces or a trailing backslash) are kept.
 
 What is never touched in Markdown: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
+A Markdown file is left alone and reported as an error (exit 2) if one of its code blocks ends early, for example because a line is indented less than the list item that holds the block.
 
 Markdown's block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
 
-Sentence ends are not detected inside inline code, link destinations, autolinks, inline HTML, bare URLs or `$math$`, nor after common abbreviations (`e.g.`, `etc.`, `Fig.`, `Dr.`, months and so on), initials (`J. Smith`), dotted abbreviations (`U.S.`) or an enumerator at the start of a line (`1.` or `#.`).
+Sentence ends are not detected inside inline code, link destinations, autolinks, inline HTML, bare URLs or `$math$`, nor after common abbreviations (`e.g.`, `etc.`, `Fig.`, `Dr.`, months and so on), initials (`J. Smith`), dotted abbreviations (`U.S.`), an ellipsis (`...`) or an enumerator at the start of a line (`1.`, `4a.` or `#.`).
 A bold lead-in such as `**Note.**` stays attached to the sentence it introduces, and no split happens inside unbalanced bold markers, brackets or parentheses.
 
 ## reStructuredText

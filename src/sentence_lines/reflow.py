@@ -12,6 +12,8 @@ The data model (Options, Problem, Result, Paragraph) is generated from the LinkM
 
 import re
 
+import markdown_it.token
+
 from . import globals as g
 from . import rst
 from .models import Options, Paragraph, Problem, Result
@@ -58,12 +60,14 @@ def split_sentences(
             break
         if not _starts_sentence(masked=masked, position=match.end(), markup=markup):
             continue
+        if match.group().rstrip().rstrip(g.TRAILING_CLOSERS) == "...":
+            continue
         chunk = masked[start : match.start(1)]
         # reStructuredText has no __strong__ markup, but `anonymous`__ references end in __.
         unbalanced_underscores = markup == "markdown" and chunk.count("__") % 2
         if chunk.count("**") % 2 or unbalanced_underscores:
             continue
-        if chunk.count("[") != chunk.count("]") or chunk.count("(") != chunk.count(")"):
+        if chunk.count("[") > chunk.count("]") or chunk.count("(") > chunk.count(")"):
             continue
         if g.BOLD_LABEL_RE.fullmatch(chunk.strip()):
             continue
@@ -98,6 +102,22 @@ def _front_matter_length(lines: list[str], /) -> int:
     return 0
 
 
+def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> None:
+    """Raise ValueError if a fenced code block ends early, leaving code to be read as prose.
+
+    This happens when a line is indented less than the list item that holds the block. A block
+    without a closing fence that runs to the end of the file is valid Markdown.
+    """
+    start, end = token.map
+    is_closed = end - start == token.content.count("\n") + 2
+    following = next((index for index in range(end, len(lines)) if lines[index].strip()), None)
+    if not is_closed and following is not None:
+        raise ValueError(
+            f"line {start + 1}: code block ends before line {following + 1} "
+            "without a closing fence, check the indentation there"
+        )
+
+
 def _split_prefix(*, line: str, item_start: bool) -> tuple[str, str]:
     pattern = g.ITEM_PREFIX_RE if item_start else g.LINE_PREFIX_RE
     match = pattern.match(line)
@@ -125,6 +145,8 @@ def _markdown_paragraphs(lines: list[str], /) -> list[Paragraph]:
             list_depth += 1
         elif token.type in ("bullet_list_close", "ordered_list_close"):
             list_depth -= 1
+        elif token.type == "fence":
+            _check_code_block(token=token, lines=lines)
         elif token.type == "paragraph_open" and token.map:
             start, end = token.map
             starts_item = start in item_starts

@@ -114,11 +114,11 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
     for path in args.files:
         try:
             original = _read(path)
-        except (OSError, UnicodeDecodeError) as error:
+            result = reflow(text=original, options=options, markup=args.markup or _markup_of(path))
+        except (OSError, ValueError) as error:
             print(f"{path}: {error}", file=sys.stderr)
             errors += 1
             continue
-        result = reflow(text=original, options=options, markup=args.markup or _markup_of(path))
         if result.text == original:
             continue
         changed += 1
