@@ -1,6 +1,6 @@
 # sentence-lines
 
-A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown or reStructuredText file on its own line.
+A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`) or reStructuredText (`.rst`/`.rest`) file on its own line.
 
 Wrapped sentences are joined back onto one line, and lines that hold several sentences are split.
 Diffs and reviews then work sentence by sentence.
