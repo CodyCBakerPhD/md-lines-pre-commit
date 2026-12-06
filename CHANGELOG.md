@@ -20,6 +20,12 @@
 - A parenthetical at the end of a line, such as `(#1)`, stays with the sentence before it unless it is a sentence itself. ([#20](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/20))
 - The error for a fenced code block that ends early also points to a missing `>` marker, which cuts a block in a block quote the same way. ([#21](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/21))
 
+### 📝 Documentation
+
+- Added a documentation site on GitHub Pages, with a page for each rule.
+  Its examples are produced by the hook when the site is built, and each page links to the tests that cover the rule.
+  The tests of fenced code blocks that end early are gathered in one suite. ([#22](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/22))
+
 ### 🔩 Dependency Updates
 
 - Regenerated `models.py` with LinkML 1.12.

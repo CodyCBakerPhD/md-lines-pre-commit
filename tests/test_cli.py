@@ -87,22 +87,6 @@ def test_missing_file_exits_two(tmp_path, capsys):
     assert "missing.md" in capsys.readouterr().err
 
 
-def test_cut_off_code_block_is_an_error(tmp_path, capsys):
-    text = '1. Commit:\n\n   ```bash\n   git commit -m "Title\n\nBody"\n   fi\n   ```\n'
-    cut_off = write(tmp_path, "cut_off.md", text)
-    other = write(tmp_path, "other.md", "One. Two.\n")
-    assert main([str(cut_off), str(other)]) == 2
-    assert cut_off.read_text() == text
-    assert other.read_text() == "One.\nTwo.\n"
-    assert f"{cut_off}: line 3: code block ends before line 6" in capsys.readouterr().err
-
-
-def test_unclosed_code_block_at_the_end_of_the_file_is_allowed(tmp_path):
-    path = write(tmp_path, "a.md", "One. Two.\n\n```bash\nOne. Two.\n\n")
-    assert main([str(path)]) == 1
-    assert path.read_text() == "One.\nTwo.\n\n```bash\nOne. Two.\n\n"
-
-
 def test_console_entry_point():
     version = subprocess.run(["sentence-lines", "--version"], capture_output=True, text=True)
     assert version.stdout.startswith("sentence-lines ")

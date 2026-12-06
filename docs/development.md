@@ -7,7 +7,7 @@ pre-commit run --all-files
 ```
 
 The `dev` extra brings pytest, pre-commit and [LinkML](https://linkml.io).
-Conventions for contributors and coding agents are in [AGENTS.md](../AGENTS.md).
+Conventions for contributors and coding agents are in [AGENTS.md](https://github.com/CodyCBakerPhD/sentence-lines-pre-commit/blob/main/AGENTS.md).
 The hook checks this repository's own Markdown through `.pre-commit-config.yaml`, at its latest release, the way `pre-commit-hooks` checks itself.
 
 ## Layout
@@ -17,6 +17,7 @@ The hook checks this repository's own Markdown through `.pre-commit-config.yaml`
 - `src/sentence_lines/globals.py` holds the module-level constants: the abbreviation list, the Markdown and reStructuredText parsers, the regular expressions and `DEFAULT_OPTIONS`.
 - `src/sentence_lines/reflow.py` holds the reflow functions only, and `src/sentence_lines/cli.py` the command.
 - `src/sentence_lines/rst.py` finds the paragraphs of a reStructuredText document with docutils, and describes its structure so that a reflow can be checked against it.
+- `docs/` holds this documentation site, and `docs/_ext/rule_docs.py` the Sphinx extension behind its rule pages.
 - `__version__` is read from the installed package metadata, so `pyproject.toml` is the only place the version is written.
 
 After changing the schema, regenerate the model:
@@ -24,6 +25,21 @@ After changing the schema, regenerate the model:
 ```sh
 gen-python --no-metadata src/sentence_lines/schema/sentence_lines.yaml > src/sentence_lines/models.py
 ```
+
+## Documentation
+
+The site is built with [Sphinx](https://www.sphinx-doc.org), the [PyData theme](https://pydata-sphinx-theme.readthedocs.io) and [MyST](https://myst-parser.readthedocs.io) Markdown.
+The Documentation workflow builds it on every pull request and publishes it to GitHub Pages from `main`.
+
+```sh
+pip install -e ".[docs]"
+sphinx-build --fail-on-warning docs docs/_build/html
+```
+
+Each rule has a page under `docs/rules/`, with the sections of a ruff rule page: what it does, why, an example, exceptions, options and tests.
+Two helpers from `docs/_ext/rule_docs.py` keep those pages true to the code.
+The `example` directive runs `sentence-lines` on its content during the build and shows the file before and after.
+The `test` role links to a test on GitHub, as in ``{test}`test_cli.py::test_clean_file_exits_zero` ``, and fails the build when the test does not exist.
 
 ## Repository checks
 

@@ -1,0 +1,23 @@
+"""Sphinx configuration for the documentation site, published to GitHub Pages."""
+
+import pathlib
+import sys
+
+# The local extension behind the `example` directive and the `test` role of the rule pages.
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "_ext"))
+
+project = "sentence-lines"
+html_title = "sentence-lines"
+
+extensions = ["myst_parser", "rule_docs"]
+source_suffix = {".md": "markdown"}
+exclude_patterns = ["_build"]
+myst_heading_anchors = 3
+
+html_theme = "pydata_sphinx_theme"
+html_theme_options = {
+    "github_url": "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit",
+    "navbar_align": "left",
+    "secondary_sidebar_items": ["page-toc"],
+    "show_prev_next": False,
+}

@@ -1,0 +1,165 @@
+"""Sphinx extension for the rule pages: an ``example`` directive and a ``test`` role.
+
+The ``example`` directive runs ``sentence-lines`` on its content while the docs are built and shows
+the file before and after, so an example always shows what the hook really does. Its argument is
+passed to the command. The ``file`` option names the file, whose suffix chooses the markup as it
+does for the command. The command and what it prints are shown when the ``output`` flag is set,
+when there is an argument, and when the command refuses the file, since there is no "after" then.
+
+The ``test`` role links to a test in ``tests/`` on GitHub, at the line of the function or, with a
+case id in brackets, at the line of that ``pytest.param``. For example
+``{test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
+The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
+fails the build in CI.
+"""
+
+import ast
+import contextlib
+import functools
+import io
+import os
+import pathlib
+import shlex
+import tempfile
+
+import docutils.nodes
+import docutils.parsers.rst.directives
+import sphinx.application
+import sphinx.directives.code
+import sphinx.util.docutils
+import sphinx.util.logging
+
+import sentence_lines.cli
+
+REPOSITORY = "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit"
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+# In CI, link to the commit that was built, so that the line numbers stay right.
+REF = os.environ.get("GITHUB_SHA", "main")
+LANGUAGES = {".md": "markdown", ".rst": "rst"}
+
+logger = sphinx.util.logging.getLogger(__name__)
+
+
+def _run(*, args: list[str], name: str, text: str) -> tuple[int, str, str]:
+    """Run the command on ``text`` saved as ``name``.
+
+    Return its exit status, what it printed and the file afterwards. Raise ValueError if the
+    command rejects its arguments.
+    """
+    printed = io.StringIO()
+    with tempfile.TemporaryDirectory() as directory:
+        path = pathlib.Path(directory) / name
+        path.write_text(text, encoding="utf-8")
+        # Run from the file's directory so that messages name the file as the reader would.
+        try:
+            with (
+                contextlib.chdir(directory),
+                contextlib.redirect_stdout(printed),
+                contextlib.redirect_stderr(printed),
+            ):
+                status = sentence_lines.cli.main([*args, name])
+        except SystemExit as error:
+            raise ValueError(printed.getvalue().strip()) from error
+        after = path.read_text(encoding="utf-8")
+    return status, printed.getvalue(), after
+
+
+class Example(sphinx.util.docutils.SphinxDirective):
+    has_content = True
+    optional_arguments = 1
+    final_argument_whitespace = True
+    option_spec = {
+        "file": docutils.parsers.rst.directives.unchanged_required,
+        "output": docutils.parsers.rst.directives.flag,
+    }
+
+    def run(self) -> list[docutils.nodes.Node]:
+        name = self.options.get("file", "example.md")
+        language = LANGUAGES[pathlib.PurePath(name).suffix]
+        args = shlex.split(self.arguments[0]) if self.arguments else []
+        before = "\n".join(self.content) + "\n"
+        try:
+            status, printed, after = _run(args=args, name=name, text=before)
+        except ValueError as error:
+            raise self.error(str(error)) from error
+
+        blocks = [self._block(text=before, language=language, caption="Before")]
+        if "output" in self.options or args or status == 2:
+            command = shlex.join(["sentence-lines", *args, name])
+            blocks.append(
+                self._block(
+                    text=f"$ {command}\n{printed}",
+                    language="console",
+                    caption=f"Exit status {status}",
+                )
+            )
+        if status != 2:
+            caption = "After" if after != before else "After, unchanged"
+            blocks.append(self._block(text=after, language=language, caption=caption))
+        return blocks
+
+    def _block(self, *, text: str, language: str, caption: str) -> docutils.nodes.Element:
+        code = text.removesuffix("\n")
+        literal = docutils.nodes.literal_block(code, code, language=language)
+        self.set_source_info(literal)
+        return sphinx.directives.code.container_wrapper(self, literal, caption)
+
+
+@functools.cache
+def _parse(path: pathlib.Path, /) -> ast.Module:
+    return ast.parse(path.read_text(encoding="utf-8"))
+
+
+def _has_id(*, call: ast.Call, case: str) -> bool:
+    return any(
+        keyword.arg == "id"
+        and isinstance(keyword.value, ast.Constant)
+        and keyword.value.value == case
+        for keyword in call.keywords
+    )
+
+
+def _line_of(*, path: pathlib.Path, function: str, case: str) -> int | None:
+    """The line of a test function, or of the case with the given id among its decorators."""
+    if not path.is_file():
+        return None
+    test = next(
+        (
+            node
+            for node in _parse(path).body
+            if isinstance(node, ast.FunctionDef) and node.name == function
+        ),
+        None,
+    )
+    if test is None:
+        return None
+    if not case:
+        return test.lineno
+    calls = (
+        node
+        for decorator in test.decorator_list
+        for node in ast.walk(decorator)
+        if isinstance(node, ast.Call)
+    )
+    line = next((call.lineno for call in calls if _has_id(call=call, case=case)), None)
+    return line
+
+
+class TestLink(sphinx.util.docutils.SphinxRole):
+    def run(self) -> tuple[list[docutils.nodes.Node], list[docutils.nodes.system_message]]:
+        file, _, name = self.text.partition("::")
+        function, _, case = name.partition("[")
+        label = docutils.nodes.literal(self.text, self.text)
+        path = f"tests/{file}"
+        line = _line_of(path=ROOT / path, function=function, case=case.removesuffix("]"))
+        if line is None:
+            logger.warning("no test %s", self.text, location=self.get_location())
+            return [label], []
+        url = f"{REPOSITORY}/blob/{REF}/{path}#L{line}"
+        return [docutils.nodes.reference(self.rawtext, "", label, refuri=url)], []
+
+
+def setup(app: sphinx.application.Sphinx, /) -> dict[str, bool]:
+    app.add_directive("example", Example)
+    app.add_role("test", TestLink())
+    return {"parallel_read_safe": True, "parallel_write_safe": True}
