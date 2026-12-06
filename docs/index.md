@@ -5,7 +5,6 @@
 
 rules/index
 options
-changelog
 ```
 
 A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`) or reStructuredText (`.rst`/`.rest`) file on its own line.
