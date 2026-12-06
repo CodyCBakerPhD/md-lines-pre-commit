@@ -4,17 +4,24 @@ build-backend = "hatchling.build"
 
 [project]
 name = "md-lines-pre-commit"
-version = "0.1.0"
-description = "pre-commit hook that puts each Markdown sentence on its own line"
+version = "0.2.0"
+description = "pre-commit hook that puts each sentence of Markdown or reStructuredText on its own line"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["markdown-it-py>=3.0", "linkml-runtime>=1.9"]
-keywords = ["markdown", "pre-commit", "semantic line breaks", "sentence per line"]
+dependencies = ["markdown-it-py>=3.0", "docutils>=0.21", "linkml-runtime>=1.9"]
+keywords = [
+    "markdown",
+    "restructuredtext",
+    "pre-commit",
+    "semantic line breaks",
+    "sentence per line",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Text Processing :: Markup :: reStructuredText",
 ]
 
 [project.optional-dependencies]

@@ -1,4 +1,4 @@
-"""Put each Markdown sentence on its own line."""
+"""Put each sentence of Markdown or reStructuredText on its own line."""
 
 from ._version import __version__ as __version__
 from .globals import DEFAULT_ABBREVIATIONS, DEFAULT_OPTIONS

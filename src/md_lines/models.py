@@ -1,5 +1,5 @@
 # id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/md_lines
-# description: Options for, and results of, reflowing Markdown so that each sentence sits on its own line. The Python dataclasses in md_lines/models.py are generated from this schema with `gen-python --no-metadata`; do not edit them by hand.
+# description: Options for, and results of, reflowing Markdown or reStructuredText so that each sentence sits on its own line. The Python dataclasses in md_lines/models.py are generated from this schema with `gen-python --no-metadata`; do not edit them by hand.
 # license: https://creativecommons.org/publicdomain/zero/1.0/
 
 import dataclasses
@@ -55,7 +55,7 @@ from rdflib import (
 from linkml_runtime.linkml_model.types import Boolean, Integer, String
 from linkml_runtime.utils.metamodelcore import Bool
 
-metamodel_version = "1.11.0"
+metamodel_version = "1.12.0"
 version = None
 
 # Namespaces
@@ -172,6 +172,8 @@ class Paragraph(YAMLRoot):
     end: int = None
     in_list: Union[bool, Bool] = None
     starts_item: Union[bool, Bool] = None
+    prefix_length: int = None
+    continuation_prefix: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.start):
@@ -193,6 +195,16 @@ class Paragraph(YAMLRoot):
             self.MissingRequiredField("starts_item")
         if not isinstance(self.starts_item, Bool):
             self.starts_item = Bool(self.starts_item)
+
+        if self._is_empty(self.prefix_length):
+            self.MissingRequiredField("prefix_length")
+        if not isinstance(self.prefix_length, int):
+            self.prefix_length = int(self.prefix_length)
+
+        if self._is_empty(self.continuation_prefix):
+            self.MissingRequiredField("continuation_prefix")
+        if not isinstance(self.continuation_prefix, str):
+            self.continuation_prefix = str(self.continuation_prefix)
 
         super().__post_init__(**kwargs)
 
@@ -236,4 +248,10 @@ slots.paragraph__in_list = Slot(uri=MD_LINES.in_list, name="paragraph__in_list",
 
 slots.paragraph__starts_item = Slot(uri=MD_LINES.starts_item, name="paragraph__starts_item", curie=MD_LINES.curie('starts_item'),
                    model_uri=MD_LINES.paragraph__starts_item, domain=None, range=Union[bool, Bool])
+
+slots.paragraph__prefix_length = Slot(uri=MD_LINES.prefix_length, name="paragraph__prefix_length", curie=MD_LINES.curie('prefix_length'),
+                   model_uri=MD_LINES.paragraph__prefix_length, domain=None, range=int)
+
+slots.paragraph__continuation_prefix = Slot(uri=MD_LINES.continuation_prefix, name="paragraph__continuation_prefix", curie=MD_LINES.curie('continuation_prefix'),
+                   model_uri=MD_LINES.paragraph__continuation_prefix, domain=None, range=str)
 

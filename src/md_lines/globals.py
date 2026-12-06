@@ -1,10 +1,18 @@
-"""Module-level constants: the abbreviation list, the parser and the regular expressions."""
+"""Module-level constants: the abbreviation list, the parsers and the regular expressions."""
 
 import re
+import typing
 
+import docutils.frontend
+import docutils.parsers.rst
 import markdown_it
 
 from .models import Options
+
+#: The markup languages a file can be written in.
+Markup = typing.Literal["markdown", "rst"]
+#: File name suffixes read as reStructuredText when no markup is given.
+RST_SUFFIXES: frozenset[str] = frozenset({".rst", ".rest"})
 
 DEFAULT_ABBREVIATIONS: frozenset[str] = frozenset(
     {
@@ -95,6 +103,17 @@ DEFAULT_OPTIONS = Options(abbreviations=sorted(DEFAULT_ABBREVIATIONS))
 
 PARSER = markdown_it.MarkdownIt("commonmark").enable("table").enable("strikethrough")
 
+RST_PARSER = docutils.parsers.rst.Parser()
+# Only the source itself is parsed. Included files and raw data are never read, and problems in
+# the document are neither printed nor fatal.
+RST_SETTINGS = docutils.frontend.get_default_settings(docutils.parsers.rst.Parser)
+RST_SETTINGS.report_level = 5
+RST_SETTINGS.halt_level = 5
+RST_SETTINGS.warning_stream = False
+RST_SETTINGS.file_insertion_enabled = False
+RST_SETTINGS.raw_enabled = False
+RST_SETTINGS.syntax_highlight = "none"
+
 # First line of a paragraph that starts a list item: any mix of block quote markers and list
 # markers, each followed by whitespace.
 ITEM_PREFIX_RE = re.compile(r"^(?:[ \t]*(?:>|(?:[-*+]|\d{1,9}[.)])(?=[ \t])))*[ \t]*")
@@ -108,7 +127,12 @@ BOUNDARY_RE = re.compile(r"[.!?]+[\"')\]*_`\u2019\u201d]*(\s+)")
 BOLD_LABEL_RE = re.compile(r"(\*\*|__)(?:(?![.!?]\s)[^*_])+(\*\*|__)[.!?]?[\"')\]\u2019\u201d]*")
 DOTTED_ABBREVIATION_RE = re.compile(r"(?:[^\W\d_]\.){2,}")
 INITIAL_RE = re.compile(r"[^\W\d_]\.")
-ENUMERATOR_RE = re.compile(r"\W*\d+[.)]")
+ENUMERATOR_RE = re.compile(r"\W*(?:\d+|#)[.)]")
+# In reStructuredText a sentence may also begin with an interpreted text role or a substitution
+# reference. The role name follows docutils' definition of a simple reference name.
+RST_SENTENCE_START_RE = re.compile(
+    r":(?:(?!_)\w)+(?:[-._+:](?:(?!_)\w)+)*:`|\|(?!\s)[^|]+(?<!\s)\|"
+)
 
 # Inline constructs whose punctuation never ends a sentence. Each is masked with characters
 # of the same length so that positions in the masked text match the original.

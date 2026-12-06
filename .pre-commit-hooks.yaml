@@ -1,10 +1,10 @@
 - id: md-lines
-  name: md-lines (one sentence per line in Markdown)
+  name: md-lines (one sentence per line in Markdown and reStructuredText)
   description: >-
-    Reflow Markdown prose so that each sentence sits on its own line. Code, tables,
-    headings, HTML and front matter are left alone. Files that needed changes are
-    rewritten and the hook fails once so the changes can be reviewed and staged.
+    Reflow Markdown and reStructuredText prose so that each sentence sits on its own line.
+    Code, tables, headings, HTML, directives and front matter are left alone. Files that needed
+    changes are rewritten and the hook fails once so the changes can be reviewed and staged.
   entry: md-lines
   language: python
-  types: [markdown]
+  types_or: [markdown, rst]
   minimum_pre_commit_version: "2.9.0"

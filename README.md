@@ -1,6 +1,6 @@
 # md-lines-pre-commit
 
-A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown file on its own line.
+A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown or reStructuredText file on its own line.
 
 Wrapped sentences are joined back onto one line, and lines that hold several sentences are split, so diffs and reviews work sentence by sentence.
 
@@ -18,12 +18,16 @@ repos:
       - id: md-lines
 ```
 
+The hook runs on Markdown and reStructuredText files.
+
 Or directly from the command line (after installing with `pip install git+https://github.com/CodyCBakerPhD/md-lines-pre-commit`):
 
 ```sh
-md-lines README.md docs/*.md        # rewrite in place, exit 1 if anything changed
+md-lines README.md docs/*.rst       # rewrite in place, exit 1 if anything changed
 md-lines --check --diff README.md   # only report, with a diff, do not write
 ```
+
+Files ending in `.rst` or `.rest` are read as reStructuredText and all others as Markdown, unless `--markup` says otherwise.
 
 ## What it changes
 
@@ -36,18 +40,35 @@ Within a paragraph:
 - Block quote markers (`>`) and list indentation are reproduced on the new lines.
 - Hard line breaks (two trailing spaces or a trailing backslash) are kept.
 
-What is never touched: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
+What is never touched in Markdown: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
 
-Block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
+Markdown's block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
 
-Sentence ends are not detected inside inline code, link destinations, autolinks, inline HTML, bare URLs or `$math$`, nor after common abbreviations (`e.g.`, `etc.`, `Fig.`, `Dr.`, months and so on), initials (`J. Smith`), dotted abbreviations (`U.S.`) or an enumerator at the start of a line (`1.`).
+Sentence ends are not detected inside inline code, link destinations, autolinks, inline HTML, bare URLs or `$math$`, nor after common abbreviations (`e.g.`, `etc.`, `Fig.`, `Dr.`, months and so on), initials (`J. Smith`), dotted abbreviations (`U.S.`) or an enumerator at the start of a line (`1.` or `#.`).
 A bold lead-in such as `**Note.**` stays attached to the sentence it introduces, and no split happens inside unbalanced bold markers, brackets or parentheses.
+
+## reStructuredText
+
+Block structure comes from [docutils](https://docutils.sourceforge.io), the reference reStructuredText parser.
+Paragraphs are reflowed wherever they appear, including list items, block quotes, definitions, field and option lists, footnotes and the bodies of directives such as `.. note::`.
+A new line takes the indentation of the body it belongs to.
+For example, `:param x: One. Two.` keeps `One.` on the field's line and puts `Two.` on a new line aligned under it.
+
+What is never touched in reStructuredText: section titles, literal blocks, comments, tables (including `list-table` and `csv-table`), line blocks, doctest blocks, substitution definitions, hyperlink targets, figure captions, and the arguments and options of directives.
+Directives that docutils does not know, such as Sphinx's `versionadded` or `toctree`, are left alone together with their content.
+
+Inline literals, interpreted text and hyperlink references are skipped like inline code.
+A sentence may also start with a role (`` :func:`f` ``) or a substitution reference (`|name|`).
+
+The second line of a reStructuredText paragraph can decide what the paragraph is, for example when it looks like a title underline or the next item of an enumerated list.
+The reflowed document is therefore parsed again, and a paragraph whose reflow would change the structure of the document is left as it is.
 
 ## Options
 
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--check` | off | Report what would change and exit 1 instead of rewriting files. |
+| `--markup MARKUP` | by file name | Read every file as `markdown` or `rst`. |
 | `--diff` | off | Print a unified diff of the changes. |
 | `--split-lists` | off | Split sentences inside list items as well. |
 | `--keep-breaks-after CHARS` | `.!?` | Keep an existing line break after any of these characters. Add `:;` to keep breaks after colons and semicolons; sentences are never split there. |

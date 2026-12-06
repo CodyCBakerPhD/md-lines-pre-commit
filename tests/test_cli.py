@@ -60,6 +60,28 @@ def test_no_default_abbreviations(tmp_path):
     assert path.read_text() == "Use etc.\nPython.\n"
 
 
+# A definition list in reStructuredText, but one wrapped paragraph in Markdown.
+DEFINITION = "term\n   Definition one. Two.\n"
+AS_RST = "term\n   Definition one.\n   Two.\n"
+AS_MARKDOWN = "term Definition one.\nTwo.\n"
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "expected"),
+    [
+        ("a.rst", [], AS_RST),
+        ("a.REST", [], AS_RST),
+        ("a.md", [], AS_MARKDOWN),
+        ("a.txt", ["--markup", "rst"], AS_RST),
+        ("a.rst", ["--markup", "markdown"], AS_MARKDOWN),
+    ],
+)
+def test_markup_follows_the_suffix_unless_given(tmp_path, name, args, expected):
+    path = write(tmp_path, name, DEFINITION)
+    assert main([*args, str(path)]) == 1
+    assert path.read_text() == expected
+
+
 def test_missing_file_exits_two(tmp_path, capsys):
     assert main([str(tmp_path / "missing.md")]) == 2
     assert "missing.md" in capsys.readouterr().err

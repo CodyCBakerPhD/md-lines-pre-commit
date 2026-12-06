@@ -14,8 +14,9 @@ The hook checks this repository's own Markdown through `.pre-commit-config.yaml`
 
 - `src/md_lines/schema/md_lines.yaml` defines the data model (`Options`, `Problem`, `Result`, `Paragraph`) as a LinkML schema.
 - `src/md_lines/models.py` is generated from the schema and is not edited by hand; the formatters skip it, and a test fails when it and the schema drift apart.
-- `src/md_lines/globals.py` holds the module-level constants: the abbreviation list, the parser, the regular expressions and `DEFAULT_OPTIONS`.
+- `src/md_lines/globals.py` holds the module-level constants: the abbreviation list, the Markdown and reStructuredText parsers, the regular expressions and `DEFAULT_OPTIONS`.
 - `src/md_lines/reflow.py` holds the reflow functions only, and `src/md_lines/cli.py` the command.
+- `src/md_lines/rst.py` finds the paragraphs of a reStructuredText document with docutils, and describes its structure so that a reflow can be checked against it.
 - `__version__` is read from the installed package metadata, so `pyproject.toml` is the only place the version is written.
 
 After changing the schema, regenerate the model:

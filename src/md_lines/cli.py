@@ -3,10 +3,12 @@
 import argparse
 import collections.abc
 import difflib
+import pathlib
 import sys
+import typing
 
 from ._version import __version__
-from .globals import DEFAULT_ABBREVIATIONS
+from .globals import DEFAULT_ABBREVIATIONS, RST_SUFFIXES, Markup
 from .models import Options
 from .reflow import reflow
 
@@ -15,13 +17,21 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="md-lines",
         description=(
-            "Put each sentence of a Markdown file on its own line. Wrapped sentences are "
-            "joined, lines holding several sentences are split; code, tables, headings, "
-            "HTML and front matter are never touched. Files that needed changes are "
-            "rewritten and the exit status is 1, as pre-commit expects."
+            "Put each sentence of a Markdown or reStructuredText file on its own line. "
+            "Wrapped sentences are joined, lines holding several sentences are split; code, "
+            "tables, headings, HTML, directives and front matter are never touched. Files "
+            "that needed changes are rewritten and the exit status is 1, as pre-commit expects."
         ),
     )
-    parser.add_argument("files", nargs="*", help="Markdown files to check")
+    parser.add_argument("files", nargs="*", help="Markdown or reStructuredText files to check")
+    parser.add_argument(
+        "--markup",
+        choices=typing.get_args(Markup),
+        help=(
+            "read every file as this markup "
+            "(default: reStructuredText for .rst and .rest files, Markdown otherwise)"
+        ),
+    )
     parser.add_argument("--check", action="store_true", help="only report, do not rewrite any file")
     parser.add_argument("--diff", action="store_true", help="print a unified diff of the changes")
     parser.add_argument(
@@ -80,6 +90,11 @@ def _options_from(args: argparse.Namespace, /) -> Options:
     )
 
 
+def _markup_of(path: str, /) -> Markup:
+    markup: Markup = "rst" if pathlib.PurePath(path).suffix.lower() in RST_SUFFIXES else "markdown"
+    return markup
+
+
 def _read(path: str, /) -> str:
     with open(path, "rb") as handle:
         return handle.read().decode("utf-8")
@@ -103,7 +118,7 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
             print(f"{path}: {error}", file=sys.stderr)
             errors += 1
             continue
-        result = reflow(text=original, options=options)
+        result = reflow(text=original, options=options, markup=args.markup or _markup_of(path))
         if result.text == original:
             continue
         changed += 1
