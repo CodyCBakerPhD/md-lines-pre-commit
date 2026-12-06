@@ -5,6 +5,7 @@
 ### 🐛 Bug Fix
 
 - An ellipsis no longer counts as the end of a sentence. ([#10](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/10))
+- A file with a code block that ends early is reported as an error instead of being rewritten. ([#11](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/11))
 
 ### 🔩 Dependency Updates
 
