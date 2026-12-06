@@ -2,6 +2,11 @@
 
 ## Upcoming
 
+### 🔩 Dependency Updates
+
+- Regenerated `models.py` with LinkML 1.12.
+  The schema test now ignores the LinkML version stamped into it, so a new LinkML release no longer fails the tests. ([#14](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/14))
+
 ## v0.1.0
 
 ### 🚀 Enhancement
