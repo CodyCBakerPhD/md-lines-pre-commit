@@ -5,7 +5,6 @@
 
 rules/index
 options
-development
 changelog
 ```
 

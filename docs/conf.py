@@ -12,15 +12,16 @@ html_title = "sentence-lines"
 
 extensions = ["myst_parser", "rule_docs"]
 source_suffix = {".md": "markdown"}
-exclude_patterns = ["_build"]
+# The developer docs are read on GitHub, as plain Markdown, and are not part of the site.
+exclude_patterns = ["_build", "development"]
 myst_heading_anchors = 3
 
 html_theme = "pydata_sphinx_theme"
 html_theme_options = {
     "github_url": "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit",
     "navbar_align": "left",
-    # The home page has too few sections for an outline.
-    "secondary_sidebar_items": {"**": ["page-toc"], "index": []},
+    # No "On this page" outline: the pages are short enough to read without one.
+    "secondary_sidebar_items": [],
     "show_prev_next": False,
 }
 html_static_path = ["_static"]
