@@ -25,16 +25,6 @@ repos:
       - id: sentence-lines
 ```
 
-## Rules
-
-| Rule | Reported as | Fixed by |
-| --- | --- | --- |
-| [wrapped-sentence](rules/wrapped-sentence.md) | `sentence is wrapped onto line N` | Joining the lines |
-| [multiple-sentences](rules/multiple-sentences.md) | `line holds N sentences` | Splitting the line |
-| [cut-off-code-block](rules/cut-off-code-block.md) | `code block ends before line N` | Not fixed |
-
-See [Rules](rules/index.md) for where they apply, and [Options](options.md) for how to adjust them.
-
 ```{toctree}
 :hidden:
 
