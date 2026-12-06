@@ -22,5 +22,8 @@ html_theme_options = {
     "secondary_sidebar_items": ["page-toc"],
     "show_prev_next": False,
 }
+# Only the rules have a section to navigate. An empty sidebar list removes the left sidebar from
+# every top-level page, without a wildcard pattern that would also match the rule pages.
+html_sidebars = {page.stem: [] for page in pathlib.Path(__file__).parent.glob("*.md")}
 # Read the Docs sets this, so that pages name their canonical URL.
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
