@@ -127,6 +127,12 @@ def test_paragraphs_that_keep_the_structure_are_still_reflowed():
     assert fix(text) == "1. Starts with an enumerator\nand continues.\n\nOne.\nTwo.\n"
 
 
+def test_paragraph_with_a_tab_in_its_text_is_left_alone():
+    # docutils expands tabs, so the paragraph's text no longer matches the line it came from.
+    text = "A\ttab. Two\nwrapped.\n\nOne. Two.\n"
+    assert fix(text) == "A\ttab. Two\nwrapped.\n\nOne.\nTwo.\n"
+
+
 def test_inline_markup():
     text = (
         "See `the page <https://a.b/c.d>`_. Then ``x. Y`` here. Done. :func:`f` runs. "
