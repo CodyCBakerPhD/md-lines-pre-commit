@@ -1,5 +1,13 @@
 # Rules
 
+```{toctree}
+:hidden:
+
+wrapped-sentence
+multiple-sentences
+cut-off-code-block
+```
+
 | Rule | Reported as | Fixed by |
 | --- | --- | --- |
 | [wrapped-sentence](wrapped-sentence.md) | `sentence is wrapped onto line N` | Joining the lines |
@@ -26,11 +34,3 @@ In reStructuredText, it never touches section titles, literal blocks, comments, 
 Directives that docutils does not know, such as Sphinx's `versionadded` or `toctree`, are left alone together with their content.
 
 Tests: {test}`test_reflow_rst.py::test_non_prose_blocks_are_untouched`
-
-```{toctree}
-:hidden:
-
-wrapped-sentence
-multiple-sentences
-cut-off-code-block
-```

@@ -1,5 +1,14 @@
 # sentence-lines
 
+```{toctree}
+:hidden:
+
+rules/index
+options
+development
+changelog
+```
+
 A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`) or reStructuredText (`.rst`/`.rest`) file on its own line.
 
 - Wrapped sentences are joined back onto one line.
@@ -23,13 +32,4 @@ repos:
     rev: v0.2.0
     hooks:
       - id: sentence-lines
-```
-
-```{toctree}
-:hidden:
-
-rules/index
-options
-development
-changelog
 ```

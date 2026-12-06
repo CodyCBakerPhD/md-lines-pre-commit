@@ -19,7 +19,8 @@ html_theme = "pydata_sphinx_theme"
 html_theme_options = {
     "github_url": "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit",
     "navbar_align": "left",
-    "secondary_sidebar_items": ["page-toc"],
+    # The home page has too few sections for an outline.
+    "secondary_sidebar_items": {"**": ["page-toc"], "index": []},
     "show_prev_next": False,
 }
 # Only the rules have a section to navigate. An empty sidebar list removes the left sidebar from
