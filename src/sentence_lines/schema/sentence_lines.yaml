@@ -1,15 +1,15 @@
-id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/md_lines
-name: md_lines
-title: md-lines data model
+id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/sentence_lines
+name: sentence_lines
+title: sentence-lines data model
 description: >-
   Options for, and results of, reflowing Markdown or reStructuredText so that each sentence sits
   on its own line.
-  The Python dataclasses in md_lines/models.py are generated from this schema with
+  The Python dataclasses in sentence_lines/models.py are generated from this schema with
   `gen-python --no-metadata`; do not edit them by hand.
 prefixes:
   linkml: https://w3id.org/linkml/
-  md_lines: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/md_lines/
-default_prefix: md_lines
+  sentence_lines: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/sentence_lines/
+default_prefix: sentence_lines
 default_range: string
 imports:
   - linkml:types

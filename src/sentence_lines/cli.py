@@ -15,7 +15,7 @@ from .reflow import reflow
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="md-lines",
+        prog="sentence-lines",
         description=(
             "Put each sentence of a Markdown or reStructuredText file on its own line. "
             "Wrapped sentences are joined, lines holding several sentences are split; code, "

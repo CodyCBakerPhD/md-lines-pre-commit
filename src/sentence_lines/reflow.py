@@ -7,7 +7,7 @@ docutils. Inside a paragraph, wrapped sentences are joined back onto one line an
 holding several sentences are split.
 
 The data model (Options, Problem, Result, Paragraph) is generated from the LinkML schema in
-``schema/md_lines.yaml``; the constants live in ``globals.py``.
+``schema/sentence_lines.yaml``; the constants live in ``globals.py``.
 """
 
 import re

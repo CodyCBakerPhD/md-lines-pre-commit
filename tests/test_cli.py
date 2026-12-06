@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-from md_lines.cli import main
+from sentence_lines.cli import main
 
 pytestmark = pytest.mark.ai_generated
 
@@ -88,16 +88,16 @@ def test_missing_file_exits_two(tmp_path, capsys):
 
 
 def test_console_entry_point():
-    version = subprocess.run(["md-lines", "--version"], capture_output=True, text=True)
-    assert version.stdout.startswith("md-lines ")
+    version = subprocess.run(["sentence-lines", "--version"], capture_output=True, text=True)
+    assert version.stdout.startswith("sentence-lines ")
 
 
 def test_version_matches_pyproject():
     import pathlib
     import re
 
-    import md_lines
+    import sentence_lines
 
     pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
     declared = re.search(r'^version = "([^"]+)"', pyproject.read_text(), re.M).group(1)
-    assert md_lines.__version__ == declared
+    assert sentence_lines.__version__ == declared

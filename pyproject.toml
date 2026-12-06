@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "md-lines-pre-commit"
+name = "sentence-lines"
 version = "0.2.0"
 description = "pre-commit hook that puts each sentence of Markdown or reStructuredText on its own line"
 readme = "README.md"
@@ -26,21 +26,21 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
-# Regenerating src/md_lines/models.py from the LinkML schema, and the test that checks it.
+# Regenerating src/sentence_lines/models.py from the LinkML schema, and the test that checks it.
 dev = ["pytest>=7", "pytest-cov", "linkml>=1.9", "pre-commit"]
 
 [project.scripts]
-md-lines = "md_lines.cli:main"
+sentence-lines = "sentence_lines.cli:main"
 
 [project.urls]
 Repository = "https://github.com/CodyCBakerPhD/md-lines-pre-commit"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/md_lines"]
+packages = ["src/sentence_lines"]
 
 [tool.coverage.run]
 # Generated from the LinkML schema; its many unused branches are not ours to cover.
-omit = ["src/md_lines/models.py"]
+omit = ["src/sentence_lines/models.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -51,20 +51,20 @@ markers = [
 [tool.black]
 line-length = 100
 target-version = ["py313"]
-# Generated from src/md_lines/schema/md_lines.yaml; regenerate instead of editing.
-extend-exclude = "src/md_lines/models\\.py"
+# Generated from src/sentence_lines/schema/sentence_lines.yaml; regenerate instead of editing.
+extend-exclude = "src/sentence_lines/models\\.py"
 
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-# Generated from src/md_lines/schema/md_lines.yaml; regenerate instead of editing.
-extend-exclude = ["src/md_lines/models.py"]
+# Generated from src/sentence_lines/schema/sentence_lines.yaml; regenerate instead of editing.
+extend-exclude = ["src/sentence_lines/models.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["md_lines"]
+known-first-party = ["sentence_lines"]
 
 [tool.codespell]
 skip = ".git,*.lock"

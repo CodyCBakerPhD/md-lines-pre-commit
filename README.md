@@ -1,4 +1,4 @@
-# md-lines-pre-commit
+# sentence-lines
 
 A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown or reStructuredText file on its own line.
 
@@ -13,18 +13,21 @@ Add the hook to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/CodyCBakerPhD/md-lines-pre-commit
-    rev: v0.1.0
+    rev: v0.2.0
     hooks:
-      - id: md-lines
+      - id: sentence-lines
 ```
 
 The hook runs on Markdown and reStructuredText files.
 
+The project used to be called md-lines.
+Its old hook id, `md-lines`, still runs the same hook, so existing configurations keep working until they switch to `sentence-lines`.
+
 Or directly from the command line (after installing with `pip install git+https://github.com/CodyCBakerPhD/md-lines-pre-commit`):
 
 ```sh
-md-lines README.md docs/*.rst       # rewrite in place, exit 1 if anything changed
-md-lines --check --diff README.md   # only report, with a diff, do not write
+sentence-lines README.md docs/*.rst        # rewrite in place, exit 1 if anything changed
+sentence-lines --check --diff README.md    # only report, with a diff, do not write
 ```
 
 Files ending in `.rst` or `.rest` are read as reStructuredText and all others as Markdown, unless `--markup` says otherwise.
@@ -80,6 +83,6 @@ The reflowed document is therefore parsed again, and a paragraph whose reflow wo
 Pass options through pre-commit with `args`:
 
 ```yaml
-      - id: md-lines
+      - id: sentence-lines
         args: ["--split-lists", "--abbreviations", "chap.,sect."]
 ```

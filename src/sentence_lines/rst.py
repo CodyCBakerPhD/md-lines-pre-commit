@@ -16,7 +16,7 @@ from .models import Paragraph
 
 
 def parse(lines: list[str], /) -> docutils.nodes.document:
-    document = docutils.utils.new_document("<md-lines>", g.RST_SETTINGS)
+    document = docutils.utils.new_document("<sentence-lines>", g.RST_SETTINGS)
     g.RST_PARSER.parse("\n".join(lines), document)
     return document
 
