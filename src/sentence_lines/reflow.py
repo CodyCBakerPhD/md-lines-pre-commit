@@ -73,7 +73,8 @@ def split_sentences(
     *, text: str, options: Options = g.DEFAULT_OPTIONS, markup: g.Markup = "markdown"
 ) -> list[str]:
     """Split one line of Markdown or reStructuredText prose into its sentences."""
-    abbreviations = set(options.abbreviations or ())
+    # An abbreviation may be given without its trailing period and in any letter case.
+    abbreviations = {word.lower().removesuffix(".") + "." for word in options.abbreviations or ()}
     masked = _mask_inline(text)
     sentences: list[str] = []
     start = 0

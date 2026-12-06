@@ -144,6 +144,11 @@ def test_custom_abbreviations():
     assert fix(text, abbreviations=["chap."]) == "See Chap. Three.\nDone.\n"
 
 
+@pytest.mark.parametrize("word", ["chap.", "chap", "Chap", "CHAP."])
+def test_custom_abbreviation_needs_no_period_and_ignores_case(word):
+    assert fix("See Chap. Three. Done.\n", abbreviations=[word]) == "See Chap. Three.\nDone.\n"
+
+
 def test_bold_label_and_unbalanced_markup_do_not_split():
     assert fix("**Note.** This stays. This moves.\n") == "**Note.** This stays.\nThis moves.\n"
     assert fix("**Bold. Still bold.** After.\n") == "**Bold. Still bold.**\nAfter.\n"

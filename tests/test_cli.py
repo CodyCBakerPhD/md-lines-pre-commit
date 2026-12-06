@@ -58,8 +58,9 @@ def test_options_are_passed_through(tmp_path):
     assert path.read_text() == "- One.\n  Two.\n\nSee Chap. Three.\n"
 
 
-def test_abbreviations_file(tmp_path):
-    words = write(tmp_path, "abbr.txt", "# comment\nchap.\n\n")
+@pytest.mark.parametrize("word", ["chap.", "chap", "Chap  # with a comment"])
+def test_abbreviations_file(tmp_path, word):
+    words = write(tmp_path, "abbr.txt", f"# comment\n{word}\n\n")
     path = write(tmp_path, "a.md", "See Chap. Three.\n")
     assert main(["--abbreviations-file", str(words), str(path)]) == 0
 

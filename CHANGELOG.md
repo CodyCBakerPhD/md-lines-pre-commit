@@ -15,6 +15,7 @@
 - The markup comes from the file name alone.
   Files ending in `.md` or `.markdown` are read as Markdown and files ending in `.rst` or `.rest` as reStructuredText.
   Any other file is reported as an error instead of being read as Markdown. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
+- An abbreviation given to `--abbreviations` or `--abbreviations-file`, or to `Options`, no longer needs its trailing period, and matches in any letter case. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
 
 ### 🐛 Bug Fix
 

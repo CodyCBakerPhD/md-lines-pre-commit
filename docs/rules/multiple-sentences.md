@@ -140,11 +140,13 @@ Tests: {test}`test_reflow_rst.py::test_reflow_that_would_change_the_structure_is
 1. Numbered. Twice.
 ```
 
-`--abbreviations LIST` adds comma-separated words that do not end a sentence to the built-in list.
+`--abbreviations LIST` adds comma-separated abbreviations that do not end a sentence to the built-in list.
 `--abbreviations-file PATH` reads them from a file, one per line, ignoring blank lines and `#` comments.
 `--no-default-abbreviations` starts from an empty list.
+The trailing period is optional.
+See [Abbreviations](../options.md#abbreviations) for more examples.
 
-```{example} --abbreviations chap.
+```{example} --abbreviations chap
 See Chap. Three for details. Then continue.
 ```
 

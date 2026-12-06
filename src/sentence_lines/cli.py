@@ -52,8 +52,8 @@ def _build_parser() -> argparse.ArgumentParser:
         default="",
         metavar="LIST",
         help=(
-            "comma-separated words ending in a period that do not end a sentence, "
-            "added to the built-in list"
+            "comma-separated abbreviations that do not end a sentence, added to the built-in "
+            "list (the trailing period is optional)"
         ),
     )
     parser.add_argument(
