@@ -1,14 +1,15 @@
-id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/md_lines
-name: md_lines
-title: md-lines data model
+id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/sentence_lines
+name: sentence_lines
+title: sentence-lines data model
 description: >-
-  Options for, and results of, reflowing Markdown so that each sentence sits on its own line.
-  The Python dataclasses in md_lines/models.py are generated from this schema with
+  Options for, and results of, reflowing Markdown or reStructuredText so that each sentence sits
+  on its own line.
+  The Python dataclasses in sentence_lines/models.py are generated from this schema with
   `gen-python --no-metadata`; do not edit them by hand.
 prefixes:
   linkml: https://w3id.org/linkml/
-  md_lines: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/md_lines/
-default_prefix: md_lines
+  sentence_lines: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/sentence_lines/
+default_prefix: sentence_lines
 default_range: string
 imports:
   - linkml:types
@@ -82,4 +83,17 @@ classes:
       starts_item:
         description: Whether the paragraph's first line also starts a list item.
         range: boolean
+        required: true
+      prefix_length:
+        description: >-
+          Number of characters on the first line before the paragraph's text begins. They hold
+          the indentation and any block quote, list, field, option, footnote or directive marker.
+        range: integer
+        required: true
+      continuation_prefix:
+        description: >-
+          What goes before the text of each new line when a sentence is split off. It is the
+          indentation, plus any block quote markers in Markdown, that keeps the line in the
+          paragraph.
+        range: string
         required: true

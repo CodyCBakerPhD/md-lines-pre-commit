@@ -3,37 +3,44 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "md-lines-pre-commit"
-version = "0.1.2"
-description = "pre-commit hook that puts each Markdown sentence on its own line"
+name = "sentence-lines"
+version = "0.2.0"
+description = "pre-commit hook that puts each sentence of Markdown or reStructuredText on its own line"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["markdown-it-py>=3.0", "linkml-runtime>=1.9"]
-keywords = ["markdown", "pre-commit", "semantic line breaks", "sentence per line"]
+dependencies = ["markdown-it-py>=3.0", "docutils>=0.21", "linkml-runtime>=1.9"]
+keywords = [
+    "markdown",
+    "restructuredtext",
+    "pre-commit",
+    "semantic line breaks",
+    "sentence per line",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Text Processing :: Markup :: reStructuredText",
 ]
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
-# Regenerating src/md_lines/models.py from the LinkML schema, and the test that checks it.
+# Regenerating src/sentence_lines/models.py from the LinkML schema, and the test that checks it.
 dev = ["pytest>=7", "pytest-cov", "linkml>=1.9", "pre-commit"]
 
 [project.scripts]
-md-lines = "md_lines.cli:main"
+sentence-lines = "sentence_lines.cli:main"
 
 [project.urls]
 Repository = "https://github.com/CodyCBakerPhD/md-lines-pre-commit"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/md_lines"]
+packages = ["src/sentence_lines"]
 
 [tool.coverage.run]
 # Generated from the LinkML schema; its many unused branches are not ours to cover.
-omit = ["src/md_lines/models.py"]
+omit = ["src/sentence_lines/models.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -44,20 +51,20 @@ markers = [
 [tool.black]
 line-length = 100
 target-version = ["py313"]
-# Generated from src/md_lines/schema/md_lines.yaml; regenerate instead of editing.
-extend-exclude = "src/md_lines/models\\.py"
+# Generated from src/sentence_lines/schema/sentence_lines.yaml; regenerate instead of editing.
+extend-exclude = "src/sentence_lines/models\\.py"
 
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-# Generated from src/md_lines/schema/md_lines.yaml; regenerate instead of editing.
-extend-exclude = ["src/md_lines/models.py"]
+# Generated from src/sentence_lines/schema/sentence_lines.yaml; regenerate instead of editing.
+extend-exclude = ["src/sentence_lines/models.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["md_lines"]
+known-first-party = ["sentence_lines"]
 
 [tool.codespell]
 skip = ".git,*.lock"

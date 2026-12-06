@@ -1,10 +1,20 @@
-- id: md-lines
-  name: md-lines (one sentence per line in Markdown)
+- id: sentence-lines
+  name: sentence-lines (one sentence per line in Markdown and reStructuredText)
   description: >-
-    Reflow Markdown prose so that each sentence sits on its own line. Code, tables,
-    headings, HTML and front matter are left alone. Files that needed changes are
-    rewritten and the hook fails once so the changes can be reviewed and staged.
-  entry: md-lines
+    Reflow Markdown and reStructuredText prose so that each sentence sits on its own line.
+    Code, tables, headings, HTML, directives and front matter are left alone. Files that needed
+    changes are rewritten and the hook fails once so the changes can be reviewed and staged.
+  entry: sentence-lines
   language: python
-  types: [markdown]
+  types_or: [markdown, rst]
+  minimum_pre_commit_version: "2.9.0"
+
+# The hook's name before the project was renamed. `pre-commit autoupdate` changes `rev` but never
+# `id`, so existing configurations keep working until they switch to `sentence-lines`.
+- id: md-lines
+  name: md-lines (renamed to sentence-lines, which runs the same hook)
+  description: "The former id of the sentence-lines hook. Use `id: sentence-lines` instead."
+  entry: sentence-lines
+  language: python
+  types_or: [markdown, rst]
   minimum_pre_commit_version: "2.9.0"

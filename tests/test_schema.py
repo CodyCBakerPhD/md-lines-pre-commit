@@ -5,13 +5,13 @@ import re
 
 import pytest
 
-from md_lines import Options
+from sentence_lines import Options
 
 pytestmark = pytest.mark.ai_generated
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "src" / "md_lines" / "schema" / "md_lines.yaml"
-MODELS = ROOT / "src" / "md_lines" / "models.py"
+SCHEMA = ROOT / "src" / "sentence_lines" / "schema" / "sentence_lines.yaml"
+MODELS = ROOT / "src" / "sentence_lines" / "models.py"
 # The generator stamps this line with its own LinkML version, which changes every LinkML release.
 METAMODEL_VERSION = re.compile(r'^metamodel_version = ".*"\n', flags=re.MULTILINE)
 
@@ -30,8 +30,9 @@ def test_models_are_generated_from_the_schema():
     generated = METAMODEL_VERSION.sub("", generated).rstrip("\n")
     committed = METAMODEL_VERSION.sub("", MODELS.read_text()).rstrip("\n")
     assert generated == committed, (
-        "src/md_lines/models.py is out of date; run "
-        "`gen-python --no-metadata src/md_lines/schema/md_lines.yaml > src/md_lines/models.py`"
+        "src/sentence_lines/models.py is out of date; run "
+        "`gen-python --no-metadata src/sentence_lines/schema/sentence_lines.yaml "
+        "> src/sentence_lines/models.py`"
     )
 
 

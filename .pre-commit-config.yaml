@@ -5,8 +5,8 @@ ci:
 default_install_hook_types:
   - pre-commit
 
-# src/md_lines/models.py is generated from the LinkML schema; the hooks leave it alone.
-exclude: ^src/md_lines/models\.py$
+# src/sentence_lines/models.py is generated from the LinkML schema; the hooks leave it alone.
+exclude: ^src/sentence_lines/models\.py$
 
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks

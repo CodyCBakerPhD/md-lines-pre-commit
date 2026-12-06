@@ -1,6 +1,6 @@
 import pytest
 
-from md_lines import DEFAULT_ABBREVIATIONS, Options, reflow, split_sentences
+from sentence_lines import DEFAULT_ABBREVIATIONS, Options, reflow, split_sentences
 
 pytestmark = pytest.mark.ai_generated
 

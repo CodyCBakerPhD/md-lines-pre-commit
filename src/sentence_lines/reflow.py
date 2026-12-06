@@ -1,12 +1,13 @@
-"""Reflow Markdown prose so that each sentence sits on its own line.
+"""Reflow Markdown or reStructuredText prose so that each sentence sits on its own line.
 
 Block structure (paragraphs, list items, block quotes, headings, tables, code, HTML, link
-reference definitions) comes from a CommonMark parser, so only the lines of real paragraphs
-are ever touched. Inside a paragraph, wrapped sentences are joined back onto one line and
-lines holding several sentences are split.
+reference definitions, directives) comes from a parser, so only the lines of real paragraphs
+are ever touched. Markdown is parsed with a CommonMark parser and reStructuredText with
+docutils. Inside a paragraph, wrapped sentences are joined back onto one line and lines
+holding several sentences are split.
 
 The data model (Options, Problem, Result, Paragraph) is generated from the LinkML schema in
-``schema/md_lines.yaml``; the constants live in ``globals.py``.
+``schema/sentence_lines.yaml``; the constants live in ``globals.py``.
 """
 
 import re
@@ -14,7 +15,11 @@ import re
 import markdown_it.token
 
 from . import globals as g
+from . import rst
 from .models import Options, Paragraph, Problem, Result
+
+# A paragraph, the lines that replace it and the problems that were found in it.
+type _Edit = tuple[Paragraph, list[str], list[Problem]]
 
 
 def _mask_inline(text: str, /) -> str:
@@ -35,8 +40,17 @@ def _mask_inline(text: str, /) -> str:
     return text
 
 
-def split_sentences(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> list[str]:
-    """Split one line of Markdown prose into its sentences."""
+def _starts_sentence(*, masked: str, position: int, markup: g.Markup) -> bool:
+    following = masked[position]
+    if following.isupper() or following.isdigit() or following in g.OPENERS:
+        return True
+    return markup == "rst" and g.RST_SENTENCE_START_RE.match(masked, position) is not None
+
+
+def split_sentences(
+    *, text: str, options: Options = g.DEFAULT_OPTIONS, markup: g.Markup = "markdown"
+) -> list[str]:
+    """Split one line of Markdown or reStructuredText prose into its sentences."""
     abbreviations = set(options.abbreviations or ())
     masked = _mask_inline(text)
     sentences: list[str] = []
@@ -44,13 +58,14 @@ def split_sentences(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> list[
     for match in g.BOUNDARY_RE.finditer(masked):
         if match.end() >= len(masked):
             break
-        following = masked[match.end()]
-        if not (following.isupper() or following.isdigit() or following in g.OPENERS):
+        if not _starts_sentence(masked=masked, position=match.end(), markup=markup):
             continue
         if match.group().rstrip().rstrip(g.TRAILING_CLOSERS) == "...":
             continue
         chunk = masked[start : match.start(1)]
-        if chunk.count("**") % 2 or chunk.count("__") % 2:
+        # reStructuredText has no __strong__ markup, but `anonymous`__ references end in __.
+        unbalanced_underscores = markup == "markdown" and chunk.count("__") % 2
+        if chunk.count("**") % 2 or unbalanced_underscores:
             continue
         if chunk.count("[") > chunk.count("]") or chunk.count("(") > chunk.count(")"):
             continue
@@ -103,7 +118,22 @@ def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> No
         )
 
 
-def _paragraphs(lines: list[str], /) -> list[Paragraph]:
+def _split_prefix(*, line: str, item_start: bool) -> tuple[str, str]:
+    pattern = g.ITEM_PREFIX_RE if item_start else g.LINE_PREFIX_RE
+    match = pattern.match(line)
+    assert match is not None
+    return line[: match.end()], line[match.end() :]
+
+
+def _continuation_prefix(first_prefix: str, /) -> str:
+    """Indentation for the lines after the first in Markdown.
+
+    Block quote markers stay; everything else becomes spaces.
+    """
+    return "".join(c if c == ">" else " " for c in first_prefix.expandtabs(4))
+
+
+def _markdown_paragraphs(lines: list[str], /) -> list[Paragraph]:
     skip = _front_matter_length(lines)
     source = "\n".join([""] * skip + lines[skip:]) + "\n"
     tokens = g.PARSER.parse(source)
@@ -119,27 +149,27 @@ def _paragraphs(lines: list[str], /) -> list[Paragraph]:
             _check_code_block(token=token, lines=lines)
         elif token.type == "paragraph_open" and token.map:
             start, end = token.map
+            starts_item = start in item_starts
+            prefix, _ = _split_prefix(line=lines[start], item_start=starts_item)
             paragraphs.append(
                 Paragraph(
-                    start=start, end=end, in_list=list_depth > 0, starts_item=start in item_starts
+                    start=start,
+                    end=end,
+                    in_list=list_depth > 0,
+                    starts_item=starts_item,
+                    prefix_length=len(prefix),
+                    continuation_prefix=_continuation_prefix(prefix),
                 )
             )
     return paragraphs
 
 
-def _split_prefix(*, line: str, item_start: bool) -> tuple[str, str]:
-    pattern = g.ITEM_PREFIX_RE if item_start else g.LINE_PREFIX_RE
-    match = pattern.match(line)
-    assert match is not None
-    return line[: match.end()], line[match.end() :]
-
-
-def _continuation_prefix(first_prefix: str, /) -> str:
-    """Indentation for the lines after the first.
-
-    Block quote markers stay; everything else becomes spaces.
-    """
-    return "".join(c if c == ">" else " " for c in first_prefix.expandtabs(4))
+def _continuation_text(*, line: str, markup: g.Markup) -> str:
+    """A paragraph line after the first, without what comes before its text."""
+    if markup == "rst":
+        # Later lines of a reStructuredText paragraph are only ever indented.
+        return line.lstrip(" \t")
+    return _split_prefix(line=line, item_start=False)[1]
 
 
 def _ends_with_hard_break(content: str, /) -> bool:
@@ -159,12 +189,17 @@ def _continues_sentence(*, content: str, options: Options) -> bool:
 
 
 def _reflow_paragraph(
-    *, lines: list[str], paragraph: Paragraph, options: Options, problems: list[Problem]
+    *,
+    lines: list[str],
+    paragraph: Paragraph,
+    markup: g.Markup,
+    options: Options,
+    problems: list[Problem],
 ) -> list[str]:
     raw = lines[paragraph.start : paragraph.end]
-    first_prefix, first_content = _split_prefix(line=raw[0], item_start=paragraph.starts_item)
-    continuation_prefix = _continuation_prefix(first_prefix)
-    contents = [first_content] + [_split_prefix(line=line, item_start=False)[1] for line in raw[1:]]
+    first_prefix = raw[0][: paragraph.prefix_length]
+    contents = [raw[0][paragraph.prefix_length :]]
+    contents += [_continuation_text(line=line, markup=markup) for line in raw[1:]]
 
     joined: list[tuple[int, str]] = []
     for offset, content in enumerate(contents):
@@ -187,7 +222,7 @@ def _reflow_paragraph(
         if paragraph.in_list and not options.split_lists:
             sentences = [body]
         else:
-            sentences = split_sentences(text=body, options=options)
+            sentences = split_sentences(text=body, options=options, markup=markup)
         if len(sentences) > 1:
             problems.append(
                 Problem(
@@ -198,10 +233,45 @@ def _reflow_paragraph(
         sentences[-1] += trailing
         out.extend(sentences)
 
-    return [first_prefix + out[0]] + [continuation_prefix + sentence for sentence in out[1:]]
+    return [first_prefix + out[0]] + [
+        paragraph.continuation_prefix + sentence for sentence in out[1:]
+    ]
 
 
-def reflow(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> Result:
+def _apply(*, lines: list[str], edits: list[_Edit]) -> list[str]:
+    fixed = list(lines)
+    for paragraph, replacement, _ in reversed(edits):
+        fixed[paragraph.start : paragraph.end] = replacement
+    return fixed
+
+
+def _keeps_structure(*, lines: list[str], edits: list[_Edit], expected: list[str]) -> bool:
+    document = rst.parse(_apply(lines=lines, edits=edits))
+    return rst.structure(document) == expected
+
+
+def _structure_preserving(
+    *, lines: list[str], edits: list[_Edit], expected: list[str]
+) -> list[_Edit]:
+    """The edits that leave the reStructuredText document as it was, but for line breaks.
+
+    In reStructuredText the second line of a paragraph can decide what the paragraph is. A
+    reflowed line that looks like a title underline or the next item of an enumerated list
+    would turn the paragraph into something else, so such edits are dropped.
+    """
+    if _keeps_structure(lines=lines, edits=edits, expected=expected):
+        return edits
+    kept = [
+        edit for edit in edits if _keeps_structure(lines=lines, edits=[edit], expected=expected)
+    ]
+    if _keeps_structure(lines=lines, edits=kept, expected=expected):
+        return kept
+    return []
+
+
+def reflow(
+    *, text: str, options: Options = g.DEFAULT_OPTIONS, markup: g.Markup = "markdown"
+) -> Result:
     """Return the reflowed text and the problems that were found."""
     bom = "﻿" if text.startswith("﻿") else ""
     body = text[len(bom) :]
@@ -210,13 +280,29 @@ def reflow(*, text: str, options: Options = g.DEFAULT_OPTIONS) -> Result:
     has_final_newline = normalized.endswith("\n")
     lines = normalized[:-1].split("\n") if has_final_newline else normalized.split("\n")
 
-    problems: list[Problem] = []
-    fixed = list(lines)
-    for paragraph in reversed(_paragraphs(lines)):
-        fixed[paragraph.start : paragraph.end] = _reflow_paragraph(
-            lines=lines, paragraph=paragraph, options=options, problems=problems
-        )
-    problems.sort(key=lambda problem: problem.line)
+    if markup == "markdown":
+        paragraphs = _markdown_paragraphs(lines)
+    elif markup == "rst":
+        document = rst.parse(lines)
+        paragraphs = rst.find_paragraphs(document=document, lines=lines)
+    else:
+        raise ValueError(f"unknown markup {markup!r}, expected 'markdown' or 'rst'")
 
+    edits: list[_Edit] = []
+    for paragraph in paragraphs:
+        problems: list[Problem] = []
+        replacement = _reflow_paragraph(
+            lines=lines, paragraph=paragraph, markup=markup, options=options, problems=problems
+        )
+        if replacement != lines[paragraph.start : paragraph.end]:
+            edits.append((paragraph, replacement, problems))
+    if markup == "rst" and edits:
+        edits = _structure_preserving(lines=lines, edits=edits, expected=rst.structure(document))
+
+    fixed = _apply(lines=lines, edits=edits)
+    found = sorted(
+        (problem for _, _, problems in edits for problem in problems),
+        key=lambda problem: problem.line,
+    )
     new_text = newline.join(fixed) + (newline if has_final_newline else "")
-    return Result(text=bom + new_text, problems=problems)
+    return Result(text=bom + new_text, problems=found)

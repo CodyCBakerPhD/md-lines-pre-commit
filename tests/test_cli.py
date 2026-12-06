@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-from md_lines.cli import main
+from sentence_lines.cli import main
 
 pytestmark = pytest.mark.ai_generated
 
@@ -60,6 +60,28 @@ def test_no_default_abbreviations(tmp_path):
     assert path.read_text() == "Use etc.\nPython.\n"
 
 
+# A definition list in reStructuredText, but one wrapped paragraph in Markdown.
+DEFINITION = "term\n   Definition one. Two.\n"
+AS_RST = "term\n   Definition one.\n   Two.\n"
+AS_MARKDOWN = "term Definition one.\nTwo.\n"
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "expected"),
+    [
+        ("a.rst", [], AS_RST),
+        ("a.REST", [], AS_RST),
+        ("a.md", [], AS_MARKDOWN),
+        ("a.txt", ["--markup", "rst"], AS_RST),
+        ("a.rst", ["--markup", "markdown"], AS_MARKDOWN),
+    ],
+)
+def test_markup_follows_the_suffix_unless_given(tmp_path, name, args, expected):
+    path = write(tmp_path, name, DEFINITION)
+    assert main([*args, str(path)]) == 1
+    assert path.read_text() == expected
+
+
 def test_missing_file_exits_two(tmp_path, capsys):
     assert main([str(tmp_path / "missing.md")]) == 2
     assert "missing.md" in capsys.readouterr().err
@@ -82,16 +104,16 @@ def test_unclosed_code_block_at_the_end_of_the_file_is_allowed(tmp_path):
 
 
 def test_console_entry_point():
-    version = subprocess.run(["md-lines", "--version"], capture_output=True, text=True)
-    assert version.stdout.startswith("md-lines ")
+    version = subprocess.run(["sentence-lines", "--version"], capture_output=True, text=True)
+    assert version.stdout.startswith("sentence-lines ")
 
 
 def test_version_matches_pyproject():
     import pathlib
     import re
 
-    import md_lines
+    import sentence_lines
 
     pyproject = pathlib.Path(__file__).resolve().parents[1] / "pyproject.toml"
     declared = re.search(r'^version = "([^"]+)"', pyproject.read_text(), re.M).group(1)
-    assert md_lines.__version__ == declared
+    assert sentence_lines.__version__ == declared
