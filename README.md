@@ -6,7 +6,7 @@ Wrapped sentences are joined back onto one line, and lines that hold several sen
 
 Everything that is not prose stays exactly as it is.
 
-The [documentation](https://sentence-lines.readthedocs.io/en/latest/) has a page for each rule, with examples and links to the tests that cover it.
+The [documentation](https://sentence-lines-pre-commit.readthedocs.io/en/latest/) has a page for each rule, with examples and links to the tests that cover it.
 
 ## Usage
 
@@ -47,7 +47,7 @@ Within a paragraph:
 
 What is never touched in Markdown: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
 A Markdown file is left alone and reported as an error (exit 2) if one of its fenced code blocks ends early, for example because a line is indented less than the list item that holds the block.
-The [cut-off-code-block](https://sentence-lines.readthedocs.io/en/latest/rules/cut-off-code-block.html) rule explains why, and how to fix the file.
+The [cut-off-code-block](https://sentence-lines-pre-commit.readthedocs.io/en/latest/rules/cut-off-code-block.html) rule explains why, and how to fix the file.
 
 Markdown's block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
 

@@ -36,7 +36,7 @@ sentence-lines = "sentence_lines.cli:main"
 
 [project.urls]
 Repository = "https://github.com/CodyCBakerPhD/md-lines-pre-commit"
-Documentation = "https://sentence-lines.readthedocs.io/en/latest/"
+Documentation = "https://sentence-lines-pre-commit.readthedocs.io/en/latest/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sentence_lines"]
