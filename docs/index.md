@@ -25,9 +25,6 @@ repos:
       - id: sentence-lines
 ```
 
-It runs on Markdown and reStructuredText files.
-Files ending in `.rst` or `.rest` are read as reStructuredText and all others as Markdown.
-
 ## Rules
 
 | Rule | Reported as | Fixed by |
