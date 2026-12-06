@@ -22,7 +22,7 @@
 
 ### 📝 Documentation
 
-- Added a documentation site on GitHub Pages, with a page for each rule.
+- Added a documentation site on Read the Docs, with a page for each rule.
   Its examples are produced by the hook when the site is built, and each page links to the tests that cover the rule.
   The tests of fenced code blocks that end early are gathered in one suite. ([#22](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/22))
 

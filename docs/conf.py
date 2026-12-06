@@ -1,5 +1,6 @@
-"""Sphinx configuration for the documentation site, published to GitHub Pages."""
+"""Sphinx configuration for the documentation site, hosted on Read the Docs."""
 
+import os
 import pathlib
 import sys
 
@@ -21,3 +22,5 @@ html_theme_options = {
     "secondary_sidebar_items": ["page-toc"],
     "show_prev_next": False,
 }
+# Read the Docs sets this, so that pages name their canonical URL.
+html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")

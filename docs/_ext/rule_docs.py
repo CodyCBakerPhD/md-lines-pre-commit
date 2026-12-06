@@ -10,7 +10,7 @@ The ``test`` role links to a test in ``tests/`` on GitHub, at the line of the fu
 case id in brackets, at the line of that ``pytest.param``. For example
 ``{test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
 The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
-fails the build in CI.
+fails the build in CI and on Read the Docs.
 """
 
 import ast
@@ -33,8 +33,8 @@ import sentence_lines.cli
 
 REPOSITORY = "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit"
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-# In CI, link to the commit that was built, so that the line numbers stay right.
-REF = os.environ.get("GITHUB_SHA", "main")
+# On Read the Docs, link to the commit that was built, so that the line numbers stay right.
+REF = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH", "main")
 LANGUAGES = {".md": "markdown", ".rst": "rst"}
 
 logger = sphinx.util.logging.getLogger(__name__)

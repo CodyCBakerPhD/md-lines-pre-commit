@@ -29,7 +29,8 @@ gen-python --no-metadata src/sentence_lines/schema/sentence_lines.yaml > src/sen
 ## Documentation
 
 The site is built with [Sphinx](https://www.sphinx-doc.org), the [PyData theme](https://pydata-sphinx-theme.readthedocs.io) and [MyST](https://myst-parser.readthedocs.io) Markdown.
-The Documentation workflow builds it on every pull request and publishes it to GitHub Pages from `main`.
+[Read the Docs](https://about.readthedocs.com) builds and hosts it, as configured in `.readthedocs.yaml`.
+The Documentation workflow also builds it on every pull request.
 
 ```sh
 pip install -e ".[docs]"
