@@ -33,7 +33,11 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--check", action="store_true", help="only report, do not rewrite any file")
-    parser.add_argument("--diff", action="store_true", help="print a unified diff of the changes")
+    parser.add_argument(
+        "--diff",
+        action="store_true",
+        help="print a unified diff of the changes instead of rewriting any file",
+    )
     parser.add_argument(
         "--split-lists",
         action="store_true",
@@ -67,7 +71,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="start from an empty abbreviation list instead of the built-in one",
     )
-    parser.add_argument("-q", "--quiet", action="store_true", help="do not list the problems found")
+    parser.add_argument("--quiet", action="store_true", help="do not list the problems found")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
 
@@ -109,6 +113,8 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
     args = _build_parser().parse_args(argv)
     options = _options_from(args)
 
+    # As in ruff and black, --diff shows the changes instead of making them.
+    rewrites = not (args.check or args.diff)
     changed = 0
     errors = 0
     for path in args.files:
@@ -134,11 +140,11 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
                     tofile=path,
                 )
             )
-        if not args.check:
+        if rewrites:
             _write(path=path, text=result.text)
 
     if changed and not args.quiet:
-        verb = "would be rewritten" if args.check else "rewritten"
+        verb = "rewritten" if rewrites else "would be rewritten"
         noun = "file" if changed == 1 else "files"
         print(f"{changed} {noun} {verb} so that each sentence is on its own line.")
     if errors:

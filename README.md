@@ -27,7 +27,7 @@ Or directly from the command line (after installing with `pip install git+https:
 
 ```sh
 sentence-lines README.md docs/*.rst        # rewrite in place, exit 1 if anything changed
-sentence-lines --check --diff README.md    # only report, with a diff, do not write
+sentence-lines --diff README.md            # print what would change, do not write
 ```
 
 Files ending in `.rst` or `.rest` are read as reStructuredText and all others as Markdown, unless `--markup` says otherwise.
@@ -75,13 +75,13 @@ The reflowed document is therefore parsed again, and a paragraph whose reflow wo
 | --- | --- | --- |
 | `--check` | off | Report what would change and exit 1 instead of rewriting files. |
 | `--markup MARKUP` | by file name | Read every file as `markdown` or `rst`. |
-| `--diff` | off | Print a unified diff of the changes. |
+| `--diff` | off | Print a unified diff of the changes and exit 1 instead of rewriting files. |
 | `--split-lists` | off | Split sentences inside list items as well. |
 | `--keep-breaks-after CHARS` | `.!?` | Keep an existing line break after any of these characters. Add `:;` to keep breaks after colons and semicolons; sentences are never split there. |
 | `--abbreviations LIST` | none | Comma-separated words ending in a period that do not end a sentence, added to the built-in list. |
 | `--abbreviations-file PATH` | none | File with one such word per line; blank lines and `#` comments are ignored. |
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list. |
-| `-q`, `--quiet` | off | Do not list the problems found. |
+| `--quiet` | off | Do not list the problems found. |
 
 Pass options through pre-commit with `args`:
 

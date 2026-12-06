@@ -9,6 +9,9 @@
 - Renamed the project from md-lines to sentence-lines, since it is no longer only for Markdown.
   The hook id, the command and the distribution are now `sentence-lines`, and the Python package is `sentence_lines`.
   The `md-lines` hook id still runs the same hook. ([#16](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/16))
+- `--diff` now prints the changes instead of making them, as it does in ruff and black, and exits 1 when there is something to change.
+  It no longer needs `--check` to leave the files alone. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
+- `--quiet` no longer has the short form `-q`. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
 
 ### 🐛 Bug Fix
 

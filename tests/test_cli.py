@@ -35,11 +35,21 @@ def test_check_mode_does_not_write(tmp_path, capsys):
     assert "would be rewritten" in capsys.readouterr().out
 
 
-def test_diff_output(tmp_path, capsys):
+@pytest.mark.parametrize("args", [["--diff"], ["--check", "--diff"]])
+def test_diff_prints_the_changes_without_writing(tmp_path, capsys, args):
     path = write(tmp_path, "a.md", "One. Two.\n")
-    main(["--check", "--diff", "-q", str(path)])
+    assert main([*args, "--quiet", str(path)]) == 1
+    assert path.read_text() == "One. Two.\n"
     out = capsys.readouterr().out
     assert "-One. Two." in out and "+One." in out and "+Two." in out
+
+
+def test_quiet_has_no_short_form(tmp_path):
+    path = write(tmp_path, "a.md", "One. Two.\n")
+    with pytest.raises(SystemExit) as exit_info:
+        main(["-q", str(path)])
+    assert exit_info.value.code == 2
+    assert path.read_text() == "One. Two.\n"
 
 
 def test_options_are_passed_through(tmp_path):
