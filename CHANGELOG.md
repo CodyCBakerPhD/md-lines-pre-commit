@@ -2,6 +2,10 @@
 
 ## Upcoming
 
+### 🐛 Bug Fix
+
+- A file with a code block that ends early is reported as an error instead of being rewritten. ([#11](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/11))
+
 ### 🔩 Dependency Updates
 
 - Regenerated `models.py` with LinkML 1.12.
