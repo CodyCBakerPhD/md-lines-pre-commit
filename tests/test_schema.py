@@ -1,6 +1,7 @@
 """The LinkML schema is the source of the data model; models.py must match it."""
 
 import pathlib
+import re
 
 import pytest
 
@@ -11,6 +12,8 @@ pytestmark = pytest.mark.ai_generated
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "src" / "md_lines" / "schema" / "md_lines.yaml"
 MODELS = ROOT / "src" / "md_lines" / "models.py"
+# The generator stamps this line with its own LinkML version, which changes every LinkML release.
+METAMODEL_VERSION = re.compile(r'^metamodel_version = ".*"\n', flags=re.MULTILINE)
 
 
 def test_schema_declares_the_model_classes():
@@ -24,7 +27,9 @@ def test_schema_declares_the_model_classes():
 def test_models_are_generated_from_the_schema():
     pythongen = pytest.importorskip("linkml.generators.pythongen")
     generated = pythongen.PythonGenerator(str(SCHEMA), metadata=False).serialize()
-    assert generated.rstrip("\n") == MODELS.read_text().rstrip("\n"), (
+    generated = METAMODEL_VERSION.sub("", generated).rstrip("\n")
+    committed = METAMODEL_VERSION.sub("", MODELS.read_text()).rstrip("\n")
+    assert generated == committed, (
         "src/md_lines/models.py is out of date; run "
         "`gen-python --no-metadata src/md_lines/schema/md_lines.yaml > src/md_lines/models.py`"
     )
