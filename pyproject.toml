@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sentence-lines"
-version = "0.2.3"
+version = "0.2.4"
 description = "pre-commit hook that puts each sentence of Markdown or reStructuredText on its own line"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -28,12 +28,15 @@ classifiers = [
 test = ["pytest>=7"]
 # Regenerating src/sentence_lines/models.py from the LinkML schema, and the test that checks it.
 dev = ["pytest>=7", "pytest-cov", "linkml>=1.9", "pre-commit"]
+# Building the documentation site in docs/.
+docs = ["sphinx>=8", "pydata-sphinx-theme>=0.16", "myst-parser>=4"]
 
 [project.scripts]
 sentence-lines = "sentence_lines.cli:main"
 
 [project.urls]
 Repository = "https://github.com/CodyCBakerPhD/md-lines-pre-commit"
+Documentation = "https://sentence-lines-pre-commit.readthedocs.io/en/latest/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sentence_lines"]

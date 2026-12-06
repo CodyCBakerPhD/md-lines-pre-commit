@@ -6,6 +6,8 @@ Wrapped sentences are joined back onto one line, and lines that hold several sen
 
 Everything that is not prose stays exactly as it is.
 
+The [documentation](https://sentence-lines-pre-commit.readthedocs.io/en/latest/) has a page for each rule, with examples and links to the tests that cover it.
+
 ## Usage
 
 Add the hook to your `.pre-commit-config.yaml`:
@@ -45,6 +47,7 @@ Within a paragraph:
 
 What is never touched in Markdown: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
 A Markdown file is left alone and reported as an error (exit 2) if one of its fenced code blocks ends early, for example because a line is indented less than the list item that holds the block.
+The [cut-off-code-block](https://sentence-lines-pre-commit.readthedocs.io/en/latest/rules/cut-off-code-block.html) rule explains why, and how to fix the file.
 
 Markdown's block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
 
@@ -74,14 +77,14 @@ The reflowed document is therefore parsed again, and a paragraph whose reflow wo
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--check` | off | Report what would change and exit 1 instead of rewriting files. |
-| `--markup MARKUP` | by file name | Read every file as `markdown` or `rst`. |
 | `--diff` | off | Print a unified diff of the changes and exit 1 instead of rewriting files. |
+| `--quiet` | off | Do not list the problems found. |
 | `--split-lists` | off | Split sentences inside list items as well. |
 | `--keep-breaks-after CHARS` | `.!?` | Keep an existing line break after any of these characters. Add `:;` to keep breaks after colons and semicolons; sentences are never split there. |
 | `--abbreviations LIST` | none | Comma-separated words ending in a period that do not end a sentence, added to the built-in list. |
 | `--abbreviations-file PATH` | none | File with one such word per line; blank lines and `#` comments are ignored. |
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list. |
-| `--quiet` | off | Do not list the problems found. |
+| `--markup MARKUP` | inferred | Read every file as `markdown` or `rst`. Otherwise `.rst` and `.rest` files are read as reStructuredText and all others as Markdown. Use `rst` for reStructuredText kept in `.txt` files. |
 
 Pass options through pre-commit with `args`:
 
