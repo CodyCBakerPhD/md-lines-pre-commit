@@ -129,8 +129,9 @@ def _front_matter_length(lines: list[str], /) -> int:
 def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> None:
     """Raise ValueError if a fenced code block ends early, leaving code to be read as prose.
 
-    This happens when a line is indented less than the list item that holds the block. A block
-    without a closing fence that runs to the end of the file is valid Markdown.
+    For example, a line may be indented less than the list item that holds the block, or lack
+    the ``>`` marker of the block quote that holds it. A block without a closing fence that runs
+    to the end of the file is valid Markdown.
     """
     start, end = token.map
     is_closed = end - start == token.content.count("\n") + 2
@@ -138,7 +139,7 @@ def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> No
     if not is_closed and following is not None:
         raise ValueError(
             f"line {start + 1}: code block ends before line {following + 1} "
-            "without a closing fence, check the indentation there"
+            "without a closing fence, check the indentation or the > marker there"
         )
 
 
@@ -296,7 +297,11 @@ def _structure_preserving(
 def reflow(
     *, text: str, options: Options = g.DEFAULT_OPTIONS, markup: g.Markup = "markdown"
 ) -> Result:
-    """Return the reflowed text and the problems that were found."""
+    """Return the reflowed text and the problems that were found.
+
+    Raise ValueError if a fenced code block ends early and more text follows it, since the rest
+    of its code would be read as prose. Also raise it for an unknown ``markup``.
+    """
     bom = "﻿" if text.startswith("﻿") else ""
     body = text[len(bom) :]
     newline = "\r\n" if "\r\n" in body else "\n"

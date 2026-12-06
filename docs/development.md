@@ -34,4 +34,4 @@ The tests job uploads coverage to [Codecov](https://codecov.io/gh/CodyCBakerPhD/
 
 ## Exit status
 
-`sentence-lines` exits 0 when nothing needed changing, 1 when files were (or in `--check` mode would be) rewritten, and 2 when a file could not be read.
+`sentence-lines` exits 0 when nothing needed changing, 1 when files were (or in `--check` mode would be) rewritten, and 2 when a file could not be read or one of its fenced code blocks ends early.
