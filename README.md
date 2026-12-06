@@ -44,7 +44,7 @@ Within a paragraph:
 - Hard line breaks (two trailing spaces or a trailing backslash) are kept.
 
 What is never touched in Markdown: headings, code blocks and fences, tables, HTML blocks and comments, link reference definitions, thematic breaks, YAML or TOML front matter.
-A Markdown file is left alone and reported as an error (exit 2) if one of its code blocks ends early, for example because a line is indented less than the list item that holds the block.
+A Markdown file is left alone and reported as an error (exit 2) if one of its fenced code blocks ends early, for example because a line is indented less than the list item that holds the block.
 
 Markdown's block structure comes from a CommonMark parser ([markdown-it-py](https://github.com/executablebooks/markdown-it-py)), not from guessing at line prefixes, so a wrapped line that happens to start with a link or an emphasis marker is still recognized as the continuation of its sentence.
 

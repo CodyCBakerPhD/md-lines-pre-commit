@@ -15,8 +15,10 @@
 - A bracket opened on the previous line no longer keeps the rest of the line from being split. ([#8](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/8))
 - Step numbers with a letter, like `4a.`, no longer count as the end of a sentence. ([#9](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/9))
 - An ellipsis no longer counts as the end of a sentence. ([#10](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/10))
-- A file with a code block that ends early is reported as an error instead of being rewritten. ([#11](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/11))
+- A file with a fenced code block that ends early is reported as an error instead of being rewritten.
+  The `reflow` function raises `ValueError` for such text. ([#11](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/11))
 - A parenthetical at the end of a line, such as `(#1)`, stays with the sentence before it unless it is a sentence itself. ([#20](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/20))
+- The error for a fenced code block that ends early also points to a missing `>` marker, which cuts a block in a block quote the same way. ([#21](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/21))
 
 ### 🔩 Dependency Updates
 

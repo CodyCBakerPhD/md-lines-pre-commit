@@ -93,10 +93,26 @@ def test_list_inside_block_quote():
         '+++\ntitle = "Toml front matter. Two"\n+++\n',
         "![alt text. more](image.png)\n",
         "***\n",
+        '1. Commit:\n\n   ```bash\n   git commit -m "Title\n\n   Body"\n   fi\n   ```\n\nAfter.\n',
     ],
 )
 def test_non_prose_blocks_are_untouched(text):
     assert fix(text) == text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param(
+            '1. Commit:\n\n   ```bash\n   git commit -m "Title\n\nBody"\n   fi\n   ```\n',
+            id="indented-less-than-the-list-item",
+        ),
+        pytest.param("> ```bash\n> one\ntwo\n> ```\n", id="missing-block-quote-marker"),
+    ],
+)
+def test_code_block_that_ends_early_raises(text):
+    with pytest.raises(ValueError, match="code block ends before line"):
+        reflow(text=text)
 
 
 def test_front_matter_followed_by_prose():
