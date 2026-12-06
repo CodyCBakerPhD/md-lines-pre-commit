@@ -83,7 +83,7 @@ class Example(sphinx.util.docutils.SphinxDirective):
         except ValueError as error:
             raise self.error(str(error)) from error
 
-        blocks = [self._block(text=before, language=language, caption="Before")]
+        blocks = [self._block(text=before, language=language, caption="Before", numbered=True)]
         if "output" in self.options or args or status == 2:
             command = shlex.join(["sentence-lines", *args, name])
             blocks.append(
@@ -91,16 +91,23 @@ class Example(sphinx.util.docutils.SphinxDirective):
                     text=f"$ {command}\n{printed}",
                     language="console",
                     caption=f"Exit status {status}",
+                    numbered=False,
                 )
             )
         if status != 2:
             caption = "After" if after != before else "After, unchanged"
-            blocks.append(self._block(text=after, language=language, caption=caption))
+            blocks.append(
+                self._block(text=after, language=language, caption=caption, numbered=True)
+            )
         return blocks
 
-    def _block(self, *, text: str, language: str, caption: str) -> docutils.nodes.Element:
+    def _block(
+        self, *, text: str, language: str, caption: str, numbered: bool
+    ) -> docutils.nodes.Element:
         code = text.removesuffix("\n")
-        literal = docutils.nodes.literal_block(code, code, language=language)
+        # Numbered like a file on GitHub, so that each sentence's line is easy to see and the
+        # line numbers in the command's messages are easy to follow.
+        literal = docutils.nodes.literal_block(code, code, language=language, linenos=numbered)
         self.set_source_info(literal)
         return sphinx.directives.code.container_wrapper(self, literal, caption)
 

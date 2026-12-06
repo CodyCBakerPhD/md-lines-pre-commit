@@ -23,6 +23,8 @@ html_theme_options = {
     "secondary_sidebar_items": {"**": ["page-toc"], "index": []},
     "show_prev_next": False,
 }
+html_static_path = ["_static"]
+html_css_files = ["line-numbers.css"]
 # Only the rules have a section to navigate. An empty sidebar list removes the left sidebar from
 # every top-level page, without a wildcard pattern that would also match the rule pages.
 html_sidebars = {page.stem: [] for page in pathlib.Path(__file__).parent.glob("*.md")}

@@ -1,0 +1,8 @@
+/* Line numbers in a gutter like GitHub's: muted, set apart from the text, and left out of a copy. */
+div.highlight span.linenos {
+  color: var(--pst-color-text-muted);
+  border-right: 1px solid var(--pst-color-border);
+  padding-right: 0.75em;
+  margin-right: 0.75em;
+  user-select: none;
+}
