@@ -1,4 +1,4 @@
-# cut-off-code-block
+# cut-off-code-block (SL003)
 
 Reported as `code block ends before line N without a closing fence, check the indentation or the > marker there`.
 Not fixed.

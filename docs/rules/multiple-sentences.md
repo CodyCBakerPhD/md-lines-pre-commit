@@ -1,4 +1,4 @@
-# multiple-sentences
+# multiple-sentences (SL002)
 
 Reported as `line holds N sentences`.
 Fixed by splitting the line.
