@@ -39,5 +39,5 @@ def test_models_are_generated_from_the_schema():
 def test_generated_defaults_match_the_schema():
     options = Options()
     assert options.split_lists is False
-    assert options.keep_breaks_after == ".!?"
+    assert options.keep_breaks_after is None
     assert options.abbreviations == []

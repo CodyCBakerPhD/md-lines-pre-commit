@@ -81,7 +81,7 @@ The reflowed document is therefore parsed again, and a paragraph whose reflow wo
 | `--diff` | off | Print a unified diff of the changes and exit 1 instead of rewriting files. |
 | `--quiet` | off | Do not list the problems found. |
 | `--split-lists` | off | Split sentences inside list items as well. |
-| `--keep-breaks-after CHARS` | `.!?` | Keep an existing line break after any of these characters. Add `:;` to keep breaks after colons and semicolons; sentences are never split there. |
+| `--keep-breaks-after CHARS` | none | Also keep an existing line break after any of these characters, as always after `.`, `!` and `?`. Sentences are never split there. |
 | `--abbreviations LIST` | none | Comma-separated abbreviations that do not end a sentence, added to the built-in list. The trailing period is optional. |
 | `--abbreviations-file PATH` | none | File with one such abbreviation per line; blank lines and `#` comments are ignored. |
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list. |

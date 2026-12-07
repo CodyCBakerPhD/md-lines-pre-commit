@@ -83,7 +83,7 @@ class Options(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = SENTENCE_LINES.Options
 
     split_lists: Optional[Union[bool, Bool]] = False
-    keep_breaks_after: Optional[str] = ".!?"
+    keep_breaks_after: Optional[str] = None
     abbreviations: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):

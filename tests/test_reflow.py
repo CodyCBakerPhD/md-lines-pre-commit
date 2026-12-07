@@ -30,10 +30,15 @@ def test_existing_break_after_sentence_end_is_kept():
     assert fix(text) == text
 
 
-def test_break_after_semicolon_is_joined_by_default_and_kept_when_asked():
-    text = "A clause;\nanother clause.\n"
-    assert fix(text) == "A clause; another clause.\n"
-    assert fix(text, keep_breaks_after=".!?;") == text
+@pytest.mark.parametrize("keep", [";", ".!?;"])
+def test_break_after_semicolon_is_joined_by_default_and_kept_when_asked(keep):
+    text = "A clause;\nanother clause.\nNext.\n"
+    assert fix(text) == "A clause; another clause.\nNext.\n"
+    assert fix(text, keep_breaks_after=keep) == text
+
+
+def test_break_after_a_sentence_end_is_kept_whatever_else_is_asked():
+    assert fix("One.\nTwo!\nThree?\nFour.\n", keep_breaks_after="") == "One.\nTwo!\nThree?\nFour.\n"
 
 
 def test_problems_report_original_line_numbers():
