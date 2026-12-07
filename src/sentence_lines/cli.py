@@ -33,6 +33,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="print a unified diff of the changes instead of rewriting any file",
     )
+    parser.add_argument("--quiet", action="store_true", help="do not list the problems found")
     parser.add_argument(
         "--split-lists",
         action="store_true",
@@ -66,7 +67,6 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="start from an empty abbreviation list instead of the built-in one",
     )
-    parser.add_argument("--quiet", action="store_true", help="do not list the problems found")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
 

@@ -107,6 +107,18 @@ def test_missing_file_exits_two(tmp_path, capsys):
     assert "missing.md" in capsys.readouterr().err
 
 
+def test_help_lists_the_options_in_the_order_of_the_documented_table(capsys):
+    import pathlib
+    import re
+
+    with pytest.raises(SystemExit):
+        main(["--help"])
+    listed = re.findall(r"^  (--[a-z-]+)", capsys.readouterr().out, re.M)
+    readme = pathlib.Path(__file__).resolve().parents[1] / "README.md"
+    documented = re.findall(r"^\| `(--[a-z-]+)", readme.read_text(), re.M)
+    assert [flag for flag in listed if flag != "--version"] == documented
+
+
 def test_console_entry_point():
     version = subprocess.run(["sentence-lines", "--version"], capture_output=True, text=True)
     assert version.stdout.startswith("sentence-lines ")
