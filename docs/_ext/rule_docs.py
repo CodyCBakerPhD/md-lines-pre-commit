@@ -12,7 +12,7 @@ case id in brackets, at the line of that ``pytest.param``. For example
 The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
 fails the build on Read the Docs.
 
-The ``markup`` role shows a badge for each markup, set apart for those a rule applies to, as in
+The ``markup`` role shows a badge for each markup a rule applies to, and none for the others, as in
 ``{markup}`markdown,rst``` or ``{markup}`markdown```. The ``fix`` role shows whether the hook fixes
 what a rule reports, as ``{fix}`yes``` or ``{fix}`no```.
 """
@@ -184,8 +184,8 @@ class MarkupBadges(sphinx.util.docutils.SphinxRole):
             )
         group = docutils.nodes.inline(classes=["markup-badges"])
         for name, label in MARKUPS.items():
-            state = "applies" if name in applies else "does-not-apply"
-            group += docutils.nodes.inline(label, label, classes=["markup-badge", name, state])
+            if name in applies:
+                group += docutils.nodes.inline(label, label, classes=["markup-badge", name])
         return [group], []
 
 
