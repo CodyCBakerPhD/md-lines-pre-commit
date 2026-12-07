@@ -1,4 +1,4 @@
-"""Sphinx extension for the rule pages: an ``example`` directive, a ``test`` and a ``markup`` role.
+"""Sphinx extension for the rule pages: an ``example`` directive and three roles.
 
 The ``example`` directive runs ``sentence-lines`` on its content while the docs are built and shows
 the file before and after, so an example always shows what the hook really does. Its argument is
@@ -13,7 +13,8 @@ The link reads as written, like a pytest node id. A test that cannot be found is
 fails the build on Read the Docs.
 
 The ``markup`` role shows a badge for each markup, set apart for those a rule applies to, as in
-``{markup}`markdown,rst``` or ``{markup}`markdown```.
+``{markup}`markdown,rst``` or ``{markup}`markdown```. The ``fix`` role shows whether the hook fixes
+what a rule reports, as ``{fix}`yes``` or ``{fix}`no```.
 """
 
 import ast
@@ -41,6 +42,8 @@ REF = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH", "main")
 LANGUAGES = {".md": "markdown", ".rst": "rst"}
 # The markups a rule can apply to, with the labels of their badges, in the order shown.
 MARKUPS = {"markdown": "Markdown", "rst": "reST"}
+# The badge for whether the hook fixes what a rule reports.
+FIXES = {"yes": ("Fixable", "fixable"), "no": ("Not fixable", "not-fixable")}
 
 logger = sphinx.util.logging.getLogger(__name__)
 
@@ -182,12 +185,23 @@ class MarkupBadges(sphinx.util.docutils.SphinxRole):
         group = docutils.nodes.inline(classes=["markup-badges"])
         for name, label in MARKUPS.items():
             state = "applies" if name in applies else "does-not-apply"
-            group += docutils.nodes.inline(label, label, classes=["markup-badge", state])
+            group += docutils.nodes.inline(label, label, classes=["markup-badge", name, state])
         return [group], []
+
+
+class FixBadge(sphinx.util.docutils.SphinxRole):
+    def run(self) -> tuple[list[docutils.nodes.Node], list[docutils.nodes.system_message]]:
+        answer = self.text.strip()
+        if answer not in FIXES:
+            logger.warning("fix is %r, expected yes or no", answer, location=self.get_location())
+            answer = "no"
+        label, state = FIXES[answer]
+        return [docutils.nodes.inline(label, label, classes=["fix-badge", state])], []
 
 
 def setup(app: sphinx.application.Sphinx, /) -> dict[str, bool]:
     app.add_directive("example", Example)
     app.add_role("test", TestLink())
     app.add_role("markup", MarkupBadges())
+    app.add_role("fix", FixBadge())
     return {"parallel_read_safe": True, "parallel_write_safe": True}

@@ -8,11 +8,11 @@ multiple-sentences
 cut-off-code-block
 ```
 
-| Code | Rule | Markup | Reported as | Fixed by | Exit code |
+| Code | Rule | Markup | Fix | Reported as | Exit code |
 | --- | --- | --- | --- | --- | --- |
-| SL001 | [wrapped-sentence](wrapped-sentence.md) | {markup}`markdown,rst` | `sentence is wrapped onto line N` | Joining the lines | 1 |
-| SL002 | [multiple-sentences](multiple-sentences.md) | {markup}`markdown,rst` | `line holds N sentences` | Splitting the line | 1 |
-| SL003 | [cut-off-code-block](cut-off-code-block.md) | {markup}`markdown` | `code block ends before line N` | Not fixed | 2 |
+| SL001 | [wrapped-sentence](wrapped-sentence.md) | {markup}`markdown,rst` | {fix}`yes` | `sentence is wrapped onto line N` | 1 |
+| SL002 | [multiple-sentences](multiple-sentences.md) | {markup}`markdown,rst` | {fix}`yes` | `line holds N sentences` | 1 |
+| SL003 | [cut-off-code-block](cut-off-code-block.md) | {markup}`markdown` | {fix}`no` | `code block ends before line N` | 2 |
 
 ## Where the rules apply
 
