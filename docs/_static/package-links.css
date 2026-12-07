@@ -1,0 +1,8 @@
+/* A package links to its page on PyPI. A box icon in front of its name sets it apart from code and
+   commands. The icon font is the theme's own Font Awesome, through its variable. */
+a[href^="https://pypi.org/project/"] code::before {
+  content: "\f466";
+  font: var(--fa-font-solid);
+  font-size: 0.8em;
+  margin-right: 0.35em;
+}

@@ -4,7 +4,7 @@
 
 ### 🚀 Enhancement
 
-- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from `docutils`.
+- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from [`docutils`](https://pypi.org/project/docutils/).
   Files ending in `.rst` or `.rest` are read as reStructuredText, and `--markup` chooses explicitly. ([#16](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/16))
 - Renamed the project from md-lines to sentence-lines, since it is no longer only for Markdown.
   The hook id, the command and the distribution are now `sentence-lines`, and the Python package is `sentence_lines`.
