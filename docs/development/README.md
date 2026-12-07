@@ -53,15 +53,6 @@ The `pre-commit` configuration follows [historia](https://github.com/CodyCBakerP
 The Actions workflow runs the tests on the newest Python release and installs the hook from the working tree the way a consumer does, with `pre-commit try-repo`.
 The tests job uploads coverage to [Codecov](https://codecov.io/gh/CodyCBakerPhD/md-lines-pre-commit) and fails when the upload does, so the repository needs a `CODECOV_TOKEN` secret (Settings, Secrets and variables, Actions).
 
-## Licensing
-
-The project is under the [MIT license](../../LICENSE) and follows the [REUSE](https://reuse.software) specification.
-[`REUSE.toml`](../../REUSE.toml) gives every file the same copyright and license, so a new file needs no header.
-A file under another license needs its own annotation there and the text of that license in [`LICENSES/`](../../LICENSES), from `reuse download <SPDX identifier>`.
-`LICENSES/MIT.txt` is the standard text that REUSE asks for.
-The root `LICENSE` is the same text with the copyright line filled in, for GitHub and the built packages.
-The `reuse` hook runs `reuse lint`, which fails when a file is not covered or a license text is missing.
-
 ## To do
 
 - Bring back a `--markup` flag that reads every file as one markup, whatever its suffix.
