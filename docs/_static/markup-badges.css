@@ -1,0 +1,57 @@
+/* The markups a rule applies to, as filled pills. A markup it does not apply to has no pill.
+   Each markup has its own color, the theme's primary for Markdown and secondary for reST. */
+.markup-badges {
+  display: inline-flex;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.markup-badge {
+  display: inline-block;
+  padding: 0.1em 0.65em;
+  --markup-color: var(--pst-color-primary);
+  border: 1px solid var(--markup-color);
+  border-radius: 1em;
+  background-color: var(--markup-color);
+  color: var(--pst-color-background);
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.markup-badge.rst {
+  --markup-color: var(--pst-color-secondary);
+}
+
+/* Whether the hook fixes what a rule reports: filled green where it does, a muted outline where not. */
+.fix-badge {
+  display: inline-block;
+  padding: 0.1em 0.65em;
+  border: 1px solid var(--pst-color-success);
+  border-radius: 1em;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.fix-badge.fixable {
+  background-color: var(--pst-color-success);
+  color: var(--pst-color-background);
+}
+
+.fix-badge.not-fixable {
+  border-color: var(--pst-color-border);
+  color: var(--pst-color-text-muted);
+}
+
+/* Keep rule names, such as wrapped-sentence, from breaking at their hyphens in tables. */
+.bd-article table a.reference.internal {
+  white-space: nowrap;
+}
+
+/* A rule's message, in a block that wraps a long message instead of scrolling it. */
+.rule-message pre {
+  white-space: pre-wrap;
+}

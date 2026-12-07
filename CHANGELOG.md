@@ -4,7 +4,7 @@
 
 ### 🚀 Enhancement
 
-- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from docutils.
+- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from [`docutils`](https://pypi.org/project/docutils/).
   Files ending in `.rst` or `.rest` are read as reStructuredText, and `--markup` chooses explicitly. ([#16](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/16))
 - Renamed the project from md-lines to sentence-lines, since it is no longer only for Markdown.
   The hook id, the command and the distribution are now `sentence-lines`, and the Python package is `sentence_lines`.
@@ -19,6 +19,12 @@
   The `reflow` function raises `ValueError` for such text. ([#11](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/11))
 - A parenthetical at the end of a line, such as `(#1)`, stays with the sentence before it unless it is a sentence itself. ([#20](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/20))
 - The error for a fenced code block that ends early also points to a missing `>` marker, which cuts a block in a block quote the same way. ([#21](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/21))
+
+### 📝 Documentation
+
+- Added a documentation site on Read the Docs, with a page for each rule.
+  Its examples are produced by the hook when the site is built, and each page links to the tests that cover the rule.
+  The tests of fenced code blocks that end early are gathered in one suite. ([#22](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/22))
 
 ### 🔩 Dependency Updates
 

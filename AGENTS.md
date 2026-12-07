@@ -12,7 +12,7 @@
 - Bump the version in `pyproject.toml` once per PR when any file under `src/` or `pyproject.toml` itself changes. That is the only place to edit it; `sentence_lines.__version__` reads it from the installed package metadata. Do NOT bump for changes that are purely CI/workflow, documentation, or configuration (e.g., GitHub Actions workflows, `AGENTS.md`, `README.md` badges).
 - The changelog follows the version. If the PR does not bump `pyproject.toml`, it does not need a `CHANGELOG.md` entry either. A documentation-only change needs neither.
 - Otherwise, add a short entry to the `## Upcoming` section of `CHANGELOG.md` under the appropriate subsection (`### 🚀 Enhancement`, `### 🐛 Bug Fix`, `### 📝 Documentation`, `### 🔩 Dependency Updates`, `### 🏠 Internal`). Include the PR link at the end of each entry in the format `([#N](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/N))`. Create the `## Upcoming` section or subsection if it does not yet exist.
-- Releases are git tags of the form `vX.Y.Z`, which is what consumers pin as `rev:` in their pre-commit configuration.
+- Releases are git tags of the form `vX.Y.Z`, which is what consumers pin as `rev:` in their `pre-commit` configuration.
 
 ## Code style
 
@@ -22,7 +22,7 @@
 - For internal imports, always use relative style (e.g., `from .foo import bar`).
 - Prefer assigning return values to named locals before `return` when this improves readability and debugger breakpoint placement.
 - Avoid excessive em-dashes, colons, and semicolons in written text such as documentation. Prefer breaking into separate, shorter sentences instead.
-- Write documentation, comments and messages in American English. codespell enforces it.
+- Write documentation, comments and messages in American English. [`codespell`](https://pypi.org/project/codespell/) enforces it.
 - In Markdown, put each sentence on its own line. This repository's own hook enforces it.
 - Favor defining one-word names for CLI flags, then map those onto longer, more explicit keyword arguments at the API level.
 - Keep inline comments sparse. Only explain non-obvious "why", not "what" the code does. Prefer self-documenting code and clear names over narration; do not annotate routine logic.
@@ -37,7 +37,7 @@
 
 - To the best of your ability, ensure tests are passing before pushing.
 - Follow assertion style: actual on left, expected on right.
-- Always mark AI-generated tests with the `ai_generated` pytest marker.
+- Always mark AI-generated tests with the `ai_generated` [`pytest`](https://pypi.org/project/pytest/) marker.
 - Use `pytest.mark.parametrize` wherever appropriate to reduce duplication in test cases.
 - Avoid importing private API (names with a leading underscore) in tests. Always import from what is publicly exposed through `__init__.py` files.
 - When monkeypatching internal imports in tests, target the importing module's binding (e.g., `foo.baz`), not the original definition module (e.g., `foo._bar.baz`).
