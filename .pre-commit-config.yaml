@@ -49,6 +49,12 @@ repos:
     additional_dependencies:
     - tomli
 
+# Checks that every file has its copyright and license, as REUSE.toml declares them.
+- repo: https://github.com/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+
 # This repository checks its own Markdown with its latest release, as pre-commit-hooks does.
 # The working tree is exercised by `pre-commit try-repo` in the Actions workflow instead.
 - repo: https://github.com/CodyCBakerPhD/md-lines-pre-commit

@@ -14,6 +14,11 @@
 - Otherwise, add a short entry to the `## Upcoming` section of `CHANGELOG.md` under the appropriate subsection (`### 🚀 Enhancement`, `### 🐛 Bug Fix`, `### 📝 Documentation`, `### 🔩 Dependency Updates`, `### 🏠 Internal`). Include the PR link at the end of each entry in the format `([#N](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/N))`. Create the `## Upcoming` section or subsection if it does not yet exist.
 - Releases are git tags of the form `vX.Y.Z`, which is what consumers pin as `rev:` in their `pre-commit` configuration.
 
+## Licensing
+
+- The project is MIT and follows [REUSE](https://reuse.software). `REUSE.toml` covers every file, so do not add SPDX headers to new files.
+- A file under another license needs its own annotation in `REUSE.toml` and the license text in `LICENSES/`, from `reuse download <SPDX identifier>`. The `reuse` hook checks both.
+
 ## Code style
 
 - Require keyword-only arguments `(*, ...)` for multi-input functions. For any function with exactly one caller-supplied parameter (excluding `self` and `cls`), require positional-only usage with the `/` designator.

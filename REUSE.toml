@@ -1,0 +1,7 @@
+version = 1
+
+# Every file is MIT. A file under another license needs its own annotation and its text in LICENSES/.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Center for Open Neuroscience"
+SPDX-License-Identifier = "MIT"
