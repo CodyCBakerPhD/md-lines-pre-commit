@@ -2,6 +2,8 @@
 
 {markup}`markdown,rst`
 
+{fix}`yes`
+
 Reported as `line holds N sentences`.
 Fixed by splitting the line.
 
