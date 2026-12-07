@@ -10,4 +10,4 @@ repos:
       - id: sentence-lines
 ```
 
-See the [documentation](https://sentence-lines-pre-commit.readthedocs.io/en/latest/) for the rules, the options and the command line.
+See the [documentation](https://sentence-lines-pre-commit.readthedocs.io/en/latest/) for the rules and the options.

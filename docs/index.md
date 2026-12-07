@@ -29,10 +29,3 @@ repos:
     hooks:
       - id: sentence-lines
 ```
-
-Or run it from the command line, after `pip install git+https://github.com/CodyCBakerPhD/sentence-lines-pre-commit`:
-
-```sh
-sentence-lines README.md docs/*.rst  # rewrite in place, exit 1 if anything changed
-sentence-lines --diff README.md      # print what would change, do not write
-```
