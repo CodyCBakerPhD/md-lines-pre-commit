@@ -11,7 +11,7 @@
 | `--abbreviations-file PATH` | none | File with one such abbreviation per line. Blank lines and `#` comments are ignored.<br><br>See [Abbreviations](#abbreviations). |
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list.<br><br>See [Abbreviations](#abbreviations). |
 
-Pass options through pre-commit with `args`:
+Pass options through `pre-commit` with `args`:
 
 ```yaml
       - id: sentence-lines
@@ -46,7 +46,7 @@ thm.
 ```
 
 Then point the hook at it.
-pre-commit runs hooks from the root of the repository, so the path is relative to it.
+`pre-commit` runs hooks from the root of the repository, so the path is relative to it.
 
 ```yaml
       - id: sentence-lines
