@@ -25,7 +25,7 @@ Add the hook to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/CodyCBakerPhD/sentence-lines-pre-commit
-    rev: v0.2.0
+    rev: v1.0.0
     hooks:
       - id: sentence-lines
 ```
