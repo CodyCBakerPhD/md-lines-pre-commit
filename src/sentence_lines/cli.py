@@ -5,10 +5,9 @@ import collections.abc
 import difflib
 import pathlib
 import sys
-import typing
 
 from ._version import __version__
-from .globals import DEFAULT_ABBREVIATIONS, RST_SUFFIXES, Markup
+from .globals import DEFAULT_ABBREVIATIONS, SUFFIX_MARKUPS, Markup
 from .models import Options
 from .reflow import reflow
 
@@ -23,17 +22,18 @@ def _build_parser() -> argparse.ArgumentParser:
             "that needed changes are rewritten and the exit status is 1, as pre-commit expects."
         ),
     )
-    parser.add_argument("files", nargs="*", help="Markdown or reStructuredText files to check")
     parser.add_argument(
-        "--markup",
-        choices=typing.get_args(Markup),
-        help=(
-            "read every file as this markup "
-            "(default: reStructuredText for .rst and .rest files, Markdown otherwise)"
-        ),
+        "files",
+        nargs="*",
+        help="Markdown (.md, .markdown) or reStructuredText (.rst, .rest) files to check",
     )
     parser.add_argument("--check", action="store_true", help="only report, do not rewrite any file")
-    parser.add_argument("--diff", action="store_true", help="print a unified diff of the changes")
+    parser.add_argument(
+        "--diff",
+        action="store_true",
+        help="print a unified diff of the changes instead of rewriting any file",
+    )
+    parser.add_argument("--quiet", action="store_true", help="do not list the problems found")
     parser.add_argument(
         "--split-lists",
         action="store_true",
@@ -44,17 +44,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--keep-breaks-after",
-        default=".!?",
+        default="",
         metavar="CHARS",
-        help="keep an existing line break after any of these characters (default: %(default)r)",
+        help=(
+            "also keep an existing line break after any of these characters, such as ';' "
+            "(a break after '.', '!' or '?' is always kept)"
+        ),
     )
     parser.add_argument(
         "--abbreviations",
         default="",
         metavar="LIST",
         help=(
-            "comma-separated words ending in a period that do not end a sentence, "
-            "added to the built-in list"
+            "comma-separated abbreviations that do not end a sentence, added to the built-in "
+            "list (the trailing period is optional)"
         ),
     )
     parser.add_argument(
@@ -67,7 +70,6 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="start from an empty abbreviation list instead of the built-in one",
     )
-    parser.add_argument("-q", "--quiet", action="store_true", help="do not list the problems found")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return parser
 
@@ -91,7 +93,12 @@ def _options_from(args: argparse.Namespace, /) -> Options:
 
 
 def _markup_of(path: str, /) -> Markup:
-    markup: Markup = "rst" if pathlib.PurePath(path).suffix.lower() in RST_SUFFIXES else "markdown"
+    """The markup of a file, from its suffix. Raise ValueError for an unsupported suffix."""
+    suffix = pathlib.PurePath(path).suffix.lower()
+    if suffix not in SUFFIX_MARKUPS:
+        supported = ", ".join(list(SUFFIX_MARKUPS)[:-1]) + " or " + list(SUFFIX_MARKUPS)[-1]
+        raise ValueError(f"unsupported file type, expected a name ending in {supported}")
+    markup = SUFFIX_MARKUPS[suffix]
     return markup
 
 
@@ -109,12 +116,15 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
     args = _build_parser().parse_args(argv)
     options = _options_from(args)
 
+    # As in ruff and black, --diff shows the changes instead of making them.
+    rewrites = not (args.check or args.diff)
     changed = 0
     errors = 0
     for path in args.files:
         try:
+            markup = _markup_of(path)
             original = _read(path)
-            result = reflow(text=original, options=options, markup=args.markup or _markup_of(path))
+            result = reflow(text=original, options=options, markup=markup)
         except (OSError, ValueError) as error:
             print(f"{path}: {error}", file=sys.stderr)
             errors += 1
@@ -134,11 +144,11 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
                     tofile=path,
                 )
             )
-        if not args.check:
+        if rewrites:
             _write(path=path, text=result.text)
 
     if changed and not args.quiet:
-        verb = "would be rewritten" if args.check else "rewritten"
+        verb = "rewritten" if rewrites else "would be rewritten"
         noun = "file" if changed == 1 else "files"
         print(f"{changed} {noun} {verb} so that each sentence is on its own line.")
     if errors:

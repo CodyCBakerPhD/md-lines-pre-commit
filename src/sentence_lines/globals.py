@@ -11,8 +11,14 @@ from .models import Options
 
 #: The markup languages a file can be written in.
 Markup = typing.Literal["markdown", "rst"]
-#: File name suffixes read as reStructuredText when no markup is given.
-RST_SUFFIXES: frozenset[str] = frozenset({".rst", ".rest"})
+#: The markup of each supported file name suffix, matched in any letter case. These are the
+#: suffixes pre-commit tags as markdown or rst, and .rest.
+SUFFIX_MARKUPS: dict[str, Markup] = {
+    ".md": "markdown",
+    ".markdown": "markdown",
+    ".rst": "rst",
+    ".rest": "rst",
+}
 
 DEFAULT_ABBREVIATIONS: frozenset[str] = frozenset(
     {
@@ -91,6 +97,9 @@ DEFAULT_ABBREVIATIONS: frozenset[str] = frozenset(
         "dec.",
     }
 )
+
+#: The punctuation that ends a sentence. A line break after it is always kept.
+SENTENCE_ENDINGS = ".!?"
 
 # Closing characters that may follow the punctuation that ends a sentence or a line.
 TRAILING_CLOSERS = "\"')]*_`\u2019\u201d"

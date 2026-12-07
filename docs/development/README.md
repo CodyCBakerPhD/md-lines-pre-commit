@@ -49,3 +49,16 @@ The `pre-commit` configuration follows [historia](https://github.com/CodyCBakerP
 `pre-commit.ci` runs all the hooks on every pull request, this repository's own included.
 The Actions workflow runs the tests on the newest Python release and installs the hook from the working tree the way a consumer does, with `pre-commit try-repo`.
 The tests job uploads coverage to [Codecov](https://codecov.io/gh/CodyCBakerPhD/md-lines-pre-commit) and fails when the upload does, so the repository needs a `CODECOV_TOKEN` secret (Settings, Secrets and variables, Actions).
+
+## To do
+
+- Bring back a `--markup` flag that reads every file as one markup, whatever its suffix.
+  For now the markup comes from the suffix alone, and any other file is an error.
+  The flag would cover files such as plain `.txt` files, for example:
+
+  ```sh
+  sentence-lines --markup markdown some_text_file.txt
+  ```
+
+  Such files reach the hook through `pre-commit` only with both a `files` pattern and a `types_or` override in the hook's configuration.
+  The library already takes the markup as `reflow(..., markup=...)`, so only the command needs the flag.

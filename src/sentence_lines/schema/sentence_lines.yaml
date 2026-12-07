@@ -26,11 +26,10 @@ classes:
         ifabsent: "false"
       keep_breaks_after:
         description: >-
-          An existing line break after one of these characters is kept, so the next line is
-          not joined onto it. Sentences are only ever split after `.`, `!` and `?`; add `:` and
-          `;` here to also allow line breaks after them.
+          Characters after which an existing line break is kept, so the next line is not joined
+          onto it, such as `;`. A break after the end of a sentence, `.`, `!` or `?`, is always
+          kept. Sentences are only ever split after `.`, `!` and `?`.
         range: string
-        ifabsent: string(.!?)
       abbreviations:
         description: >-
           Words ending in a period that do not end a sentence, lowercase. An empty list means

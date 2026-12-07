@@ -60,12 +60,11 @@ Tests: {test}`test_reflow_rst.py::test_reflow_that_would_change_the_structure_is
 
 ## Options
 
-`--keep-breaks-after CHARS` keeps a break after any of these characters.
-The default is `.!?`.
-Add `:;` to keep breaks after colons and semicolons as well.
-Sentences are never split there.
+`--keep-breaks-after CHARS` also keeps a break after any of these characters.
+A break after `.`, `!` or `?` is always kept.
+Sentences are never split after the characters given here.
 
-```{example} --keep-breaks-after '.!?;'
+```{example} --keep-breaks-after ';'
 A clause;
 another clause, wrapped
 onto a third line.
