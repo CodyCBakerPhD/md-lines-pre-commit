@@ -2,8 +2,14 @@
 
 {markup}`markdown,rst`
 
-Reported as `SL001 sentence is wrapped onto line N`.
-Fixed by joining the lines.
+{fix}`yes`
+
+```{code-block} text
+:caption: Reported as
+:class: rule-message
+
+SL001 sentence is wrapped onto line N
+```
 
 ## What it does
 

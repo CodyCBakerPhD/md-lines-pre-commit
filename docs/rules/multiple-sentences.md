@@ -2,8 +2,14 @@
 
 {markup}`markdown,rst`
 
-Reported as `SL002 line holds N sentences`.
-Fixed by splitting the line.
+{fix}`yes`
+
+```{code-block} text
+:caption: Reported as
+:class: rule-message
+
+SL002 line holds N sentences
+```
 
 ## What it does
 
