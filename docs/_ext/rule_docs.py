@@ -8,9 +8,9 @@ when there is an argument, and when the command refuses the file, since there is
 
 The ``test`` role links to a test in ``tests/`` on GitHub, at the line of the function or, with a
 case id in brackets, at the line of that ``pytest.param``. For example
-``{test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
-The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
-fails the build on Read the Docs.
+``{test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
+The link reads as the test's name, with its case id if any. A test that cannot be found is a
+warning, which fails the build on Read the Docs.
 
 The ``markup`` role shows a badge for each markup a rule applies to, and none for the others, as in
 ``{markup}`markdown,rst``` or ``{markup}`markdown```. The ``fix`` role shows whether the hook fixes
@@ -164,7 +164,7 @@ class TestLink(sphinx.util.docutils.SphinxRole):
     def run(self) -> tuple[list[docutils.nodes.Node], list[docutils.nodes.system_message]]:
         file, _, name = self.text.partition("::")
         function, _, case = name.partition("[")
-        label = docutils.nodes.literal(self.text, self.text)
+        label = docutils.nodes.literal(name, name, classes=["test-link"])
         path = f"tests/{file}"
         line = _line_of(path=ROOT / path, function=function, case=case.removesuffix("]"))
         if line is None:

@@ -1,4 +1,4 @@
-"""Fenced code blocks that end early, as described on the cut-off-code-block rule page."""
+"""SL003 cut-off-code-block: a fenced code block that ends early leaves the file alone."""
 
 import re
 

@@ -38,6 +38,7 @@
 - To the best of your ability, ensure tests are passing before pushing.
 - Follow assertion style: actual on left, expected on right.
 - Always mark AI-generated tests with the `ai_generated` [`pytest`](https://pypi.org/project/pytest/) marker.
+- Put a rule's tests in `tests/test_<code>_<rule>.py`, such as `tests/test_sl002_multiple_sentences.py`, with the cases for every markup the rule applies to, and list them on the rule's page in the docs. Tests that hold whatever the rule go in `test_reflow.py`, where the rules apply in `test_scope.py`, and the command in `test_cli.py`.
 - Use `pytest.mark.parametrize` wherever appropriate to reduce duplication in test cases.
 - Avoid importing private API (names with a leading underscore) in tests. Always import from what is publicly exposed through `__init__.py` files.
 - When monkeypatching internal imports in tests, target the importing module's binding (e.g., `foo.baz`), not the original definition module (e.g., `foo._bar.baz`).

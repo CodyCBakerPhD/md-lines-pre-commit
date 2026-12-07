@@ -103,7 +103,11 @@ One. Two.
 echo "no closing fence"
 ````
 
-Tests: {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-at-the-end]`, {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-then-blank-lines]`, {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[empty-unclosed]`
+Tests:
+
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-at-the-end]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-then-blank-lines]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[empty-unclosed]`
 
 ## Known problems
 
@@ -112,13 +116,15 @@ An indented code block that is cut short is not reported, and what follows it is
 
 ## Tests
 
-- {test}`test_code_blocks.py::test_code_block_that_ends_early_is_an_error[list-item]`
-- {test}`test_code_blocks.py::test_code_block_that_ends_early_is_an_error[block-quote-line-without-marker]`
-- {test}`test_code_blocks.py::test_code_block_that_ends_early_is_an_error[after-front-matter]`
-- {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[list-item-indented]`
-- {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[closed-then-prose]`
-- {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[tilde-fence]`
-- {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[longer-closing-fence]`
-- {test}`test_code_blocks.py::test_code_block_that_does_not_end_early_is_allowed[empty]`
-- {test}`test_code_blocks.py::test_broken_file_is_left_alone_and_the_others_are_still_fixed`
-- {test}`test_code_blocks.py::test_broken_file_under_check_is_an_error`
+All of this rule's tests are in [`tests/test_sl003_cut_off_code_block.py`](https://github.com/CodyCBakerPhD/sentence-lines-pre-commit/blob/main/tests/test_sl003_cut_off_code_block.py).
+
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_ends_early_is_an_error[list-item]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_ends_early_is_an_error[block-quote-line-without-marker]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_ends_early_is_an_error[after-front-matter]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[list-item-indented]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[closed-then-prose]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[tilde-fence]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[longer-closing-fence]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[empty]`
+- {test}`test_sl003_cut_off_code_block.py::test_broken_file_is_left_alone_and_the_others_are_still_fixed`
+- {test}`test_sl003_cut_off_code_block.py::test_broken_file_under_check_is_an_error`

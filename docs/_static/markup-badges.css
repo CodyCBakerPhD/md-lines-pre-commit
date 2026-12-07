@@ -55,3 +55,10 @@
 .rule-message pre {
   white-space: pre-wrap;
 }
+
+/* A test's name can be long. Let it wrap instead of running out of its box. */
+code.test-link,
+code.test-link span.pre {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
