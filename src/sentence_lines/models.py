@@ -1,6 +1,6 @@
 # id: https://github.com/CodyCBakerPhD/md-lines-pre-commit/schema/sentence_lines
 # description: Options for, and results of, reflowing Markdown or reStructuredText so that each sentence sits on its own line. The Python dataclasses in sentence_lines/models.py are generated from this schema with `gen-python --no-metadata`; do not edit them by hand.
-# license: https://creativecommons.org/publicdomain/zero/1.0/
+# license: MIT
 
 import dataclasses
 import re

@@ -2,6 +2,12 @@
 
 ## Upcoming
 
+### 🏠 Internal
+
+- The project is now under the MIT license, which `LICENSE` holds and `pyproject.toml` declares.
+  It follows the [REUSE](https://reuse.software) specification, with every file covered by `REUSE.toml` and checked by the [`reuse`](https://pypi.org/project/reuse/) hook.
+  The LinkML schema also declares MIT, instead of the CC0 that `gen-python` stamped on `models.py` by default. ([#29](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/29))
+
 ## v1.0.0
 
 ### 🚀 Enhancement

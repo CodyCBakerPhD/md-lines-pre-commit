@@ -1,12 +1,15 @@
 [build-system]
-requires = ["hatchling"]
+# 1.27 is the first release to read the license and license-files fields of PEP 639.
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "sentence-lines"
-version = "1.0.0"
+version = "1.0.1"
 description = "pre-commit hook that puts each sentence of Markdown or reStructuredText on its own line"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = ["markdown-it-py>=3.0", "docutils>=0.21", "linkml-runtime>=1.9"]
 keywords = [
