@@ -11,6 +11,7 @@ The data model (Options, Problem, Result, Paragraph) is generated from the LinkM
 """
 
 import re
+import typing
 
 import markdown_it.token
 
@@ -28,7 +29,7 @@ class _ProblemError(ValueError):
 
 
 # A paragraph, the lines that replace it and the problems that were found in it.
-type _Edit = tuple[Paragraph, list[str], list[Problem]]
+_Edit: typing.TypeAlias = tuple[Paragraph, list[str], list[Problem]]
 
 
 def _mask_inline(text: str, /) -> str:

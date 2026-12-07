@@ -10,16 +10,21 @@ permissions:
   contents: read
 
 jobs:
+  # pre-commit builds the hook with whatever Python the consumer runs it under, so every
+  # version from the floor in pyproject.toml to the latest release is tested.
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          # Latest stable Python only; pyproject.toml sets the floor.
-          python-version: "3.x"
+          python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: pytest --cov=src/sentence_lines --cov-report=xml
       - name: Upload coverage to Codecov
@@ -33,12 +38,16 @@ jobs:
   # release. This job installs the hook from the working tree instead, the way a consumer does.
   try-repo:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.x"
+          python-version: ${{ matrix.python-version }}
       - run: pip install pre-commit
       - run: pre-commit try-repo . sentence-lines --files README.md --verbose
