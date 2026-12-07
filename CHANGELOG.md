@@ -2,6 +2,12 @@
 
 ## Upcoming
 
+### 🚀 Enhancement
+
+- The hook now runs on Python 3.11 and 3.12, so `pre-commit` no longer fails to install it under a Python older than 3.13.
+  Python 3.11 is the oldest version that has not reached its end of life, and the oldest that the current `pre-commit` runs on.
+  The tests run on every supported version. ([#30](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/30))
+
 ### 🏠 Internal
 
 - The project is now under the MIT license, which `LICENSE` holds and `pyproject.toml` declares.
