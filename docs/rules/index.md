@@ -8,14 +8,11 @@ multiple-sentences
 cut-off-code-block
 ```
 
-| Rule | Reported as | Fixed by |
-| --- | --- | --- |
-| [wrapped-sentence](wrapped-sentence.md) | `sentence is wrapped onto line N` | Joining the lines |
-| [multiple-sentences](multiple-sentences.md) | `line holds N sentences` | Splitting the line |
-| [cut-off-code-block](cut-off-code-block.md) | `code block ends before line N` | Not fixed |
-
-The hook rewrites a file that breaks the first two rules and exits with status 1, as pre-commit expects.
-A file that breaks the third is left as it is, and the hook exits with status 2.
+| Code | Rule | Markup | Reported as | Fixed by | Exit code |
+| --- | --- | --- | --- | --- | --- |
+| SL001 | [wrapped-sentence](wrapped-sentence.md) | {markup}`markdown,rst` | `sentence is wrapped onto line N` | Joining the lines | 1 |
+| SL002 | [multiple-sentences](multiple-sentences.md) | {markup}`markdown,rst` | `line holds N sentences` | Splitting the line | 1 |
+| SL003 | [cut-off-code-block](cut-off-code-block.md) | {markup}`markdown` | `code block ends before line N` | Not fixed | 2 |
 
 ## Where the rules apply
 
@@ -28,9 +25,5 @@ That includes paragraphs in list items, block quotes, footnotes, and the bodies 
 
 In Markdown, the hook never touches headings, code blocks, tables, HTML blocks and comments, link reference definitions, thematic breaks, or YAML and TOML front matter.
 
-Tests: {test}`test_reflow.py::test_non_prose_blocks_are_untouched`
-
 In reStructuredText, it never touches section titles, literal blocks, comments, tables, line blocks, doctest blocks, substitution definitions, hyperlink targets, figure captions, or the arguments and options of directives.
 Directives that docutils does not know, such as Sphinx's `versionadded` or `toctree`, are left alone together with their content.
-
-Tests: {test}`test_reflow_rst.py::test_non_prose_blocks_are_untouched`

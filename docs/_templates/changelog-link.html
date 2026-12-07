@@ -1,0 +1,14 @@
+{# The Changelog link, on the right of the navbar before the search field. #}
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    {% if pagename == "changelog" %}
+    <li class="nav-item current active">
+      <a class="nav-link nav-internal" href="#" aria-current="page">Changelog</a>
+    </li>
+    {% else %}
+    <li class="nav-item">
+      <a class="nav-link nav-internal" href="{{ pathto('changelog') }}">Changelog</a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>

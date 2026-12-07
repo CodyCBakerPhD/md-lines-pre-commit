@@ -20,12 +20,15 @@ html_theme = "pydata_sphinx_theme"
 html_theme_options = {
     "github_url": "https://github.com/CodyCBakerPhD/sentence-lines-pre-commit",
     "navbar_align": "left",
+    # The Changelog sits on the right, before the search field, apart from the main pages.
+    "navbar_persistent": ["changelog-link", "search-button-field"],
     # No "On this page" outline: the pages are short enough to read without one.
     "secondary_sidebar_items": [],
     "show_prev_next": False,
 }
+templates_path = ["_templates"]
 html_static_path = ["_static"]
-html_css_files = ["line-numbers.css"]
+html_css_files = ["line-numbers.css", "markup-badges.css"]
 # Only the rules have a section to navigate. An empty sidebar list removes the left sidebar from
 # every top-level page, without a wildcard pattern that would also match the rule pages.
 html_sidebars = {page.stem: [] for page in pathlib.Path(__file__).parent.glob("*.md")}
