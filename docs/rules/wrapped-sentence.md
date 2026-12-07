@@ -4,8 +4,12 @@
 
 {fix}`yes`
 
-Reported as `sentence is wrapped onto line N`.
-Fixed by joining the lines.
+```{code-block} text
+:caption: Reported as
+:class: rule-message
+
+sentence is wrapped onto line N
+```
 
 ## What it does
 

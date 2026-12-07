@@ -4,8 +4,12 @@
 
 {fix}`yes`
 
-Reported as `line holds N sentences`.
-Fixed by splitting the line.
+```{code-block} text
+:caption: Reported as
+:class: rule-message
+
+line holds N sentences
+```
 
 ## What it does
 

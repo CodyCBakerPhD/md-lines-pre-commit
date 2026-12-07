@@ -4,8 +4,12 @@
 
 {fix}`no`
 
-Reported as `code block ends before line N without a closing fence, check the indentation or the > marker there`.
-Not fixed.
+```{code-block} text
+:caption: Reported as
+:class: rule-message
+
+code block ends before line N without a closing fence, check the indentation or the > marker there
+```
 
 ## What it does
 

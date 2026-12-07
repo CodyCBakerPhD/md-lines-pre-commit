@@ -59,3 +59,8 @@
 .bd-article table a.reference.internal {
   white-space: nowrap;
 }
+
+/* A rule's message, in a block that wraps a long message instead of scrolling it. */
+.rule-message pre {
+  white-space: pre-wrap;
+}
