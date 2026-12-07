@@ -101,8 +101,8 @@ def test_help_lists_the_options_in_the_order_of_the_documented_table(capsys):
     with pytest.raises(SystemExit):
         main(["--help"])
     listed = re.findall(r"^  (--[a-z-]+)", capsys.readouterr().out, re.M)
-    readme = pathlib.Path(__file__).resolve().parents[1] / "README.md"
-    documented = re.findall(r"^\| `(--[a-z-]+)", readme.read_text(), re.M)
+    options_page = pathlib.Path(__file__).resolve().parents[1] / "docs" / "options.md"
+    documented = re.findall(r"^\| `(--[a-z-]+)", options_page.read_text(), re.M)
     assert [flag for flag in listed if flag != "--version"] == documented
 
 

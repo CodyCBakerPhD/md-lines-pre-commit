@@ -25,7 +25,14 @@ Add the hook to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/CodyCBakerPhD/sentence-lines-pre-commit
-    rev: v0.2.0
+    rev: v1.0.0
     hooks:
       - id: sentence-lines
+```
+
+Or run it from the command line, after `pip install git+https://github.com/CodyCBakerPhD/sentence-lines-pre-commit`:
+
+```sh
+sentence-lines README.md docs/*.rst  # rewrite in place, exit 1 if anything changed
+sentence-lines --diff README.md      # print what would change, do not write
 ```
