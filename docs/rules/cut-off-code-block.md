@@ -53,7 +53,7 @@ make test
 ```
 ````
 
-`markdown-it-py` 4.3.0, configured as the hook configures it, reads the file like this.
+[`markdown-it-py`](https://pypi.org/project/markdown-it-py/) 4.3.0, configured as the hook configures it, reads the file like this.
 
 | Lines | Read as | Effect |
 | --- | --- | --- |
