@@ -49,7 +49,3 @@ The `pre-commit` configuration follows [historia](https://github.com/CodyCBakerP
 `pre-commit.ci` runs all the hooks on every pull request, this repository's own included.
 The Actions workflow runs the tests on the newest Python release and installs the hook from the working tree the way a consumer does, with `pre-commit try-repo`.
 The tests job uploads coverage to [Codecov](https://codecov.io/gh/CodyCBakerPhD/md-lines-pre-commit) and fails when the upload does, so the repository needs a `CODECOV_TOKEN` secret (Settings, Secrets and variables, Actions).
-
-## Exit status
-
-`sentence-lines` exits 0 when nothing needed changing, 1 when files were (or in `--check` mode would be) rewritten, and 2 when a file could not be read or one of its fenced code blocks ends early.
