@@ -4,12 +4,12 @@
 
 ### 🚀 Enhancement
 
-- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from `docutils`.
+- The hook now also puts each sentence of reStructuredText files on its own line, with block structure from [`docutils`](https://pypi.org/project/docutils/).
   Files ending in `.rst` or `.rest` are read as reStructuredText. ([#16](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/16))
 - Renamed the project from md-lines to sentence-lines, since it is no longer only for Markdown.
   The hook id, the command and the distribution are now `sentence-lines`, and the Python package is `sentence_lines`.
   The `md-lines` hook id still runs the same hook. ([#16](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/16))
-- `--diff` now prints the changes instead of making them, as it does in `ruff` and `black`, and exits 1 when there is something to change.
+- `--diff` now prints the changes instead of making them, as it does in [`ruff`](https://pypi.org/project/ruff/) and [`black`](https://pypi.org/project/black/), and exits 1 when there is something to change.
   It no longer needs `--check` to leave the files alone. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
 - `--quiet` no longer has the short form `-q`. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
 - The markup comes from the file name alone.
