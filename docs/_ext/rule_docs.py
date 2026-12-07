@@ -182,7 +182,7 @@ class MarkupBadges(sphinx.util.docutils.SphinxRole):
         group = docutils.nodes.inline(classes=["markup-badges"])
         for name, label in MARKUPS.items():
             state = "applies" if name in applies else "does-not-apply"
-            group += docutils.nodes.inline(label, label, classes=["markup-badge", state])
+            group += docutils.nodes.inline(label, label, classes=["markup-badge", name, state])
         return [group], []
 
 

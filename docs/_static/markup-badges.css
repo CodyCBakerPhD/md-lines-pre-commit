@@ -1,4 +1,5 @@
-/* The markups a rule applies to, as pills: filled where it applies, muted and struck where not. */
+/* The markups a rule applies to, as pills: filled where it applies, muted and struck where not.
+   Each markup has its own color, the theme's primary for Markdown and secondary for reST. */
 .markup-badges {
   display: inline-flex;
   gap: 0.35em;
@@ -8,7 +9,8 @@
 .markup-badge {
   display: inline-block;
   padding: 0.1em 0.65em;
-  border: 1px solid var(--pst-color-primary);
+  --markup-color: var(--pst-color-primary);
+  border: 1px solid var(--markup-color);
   border-radius: 1em;
   font-size: 0.8em;
   font-weight: 600;
@@ -16,8 +18,12 @@
   white-space: nowrap;
 }
 
+.markup-badge.rst {
+  --markup-color: var(--pst-color-secondary);
+}
+
 .markup-badge.applies {
-  background-color: var(--pst-color-primary);
+  background-color: var(--markup-color);
   color: var(--pst-color-background);
 }
 
