@@ -12,7 +12,7 @@
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list. |
 | `--markup MARKUP` | inferred | Read every file as `markdown` or `rst`. Otherwise `.rst` and `.rest` files are read as reStructuredText and all others as Markdown. Use `rst` for reStructuredText kept in `.txt` files. |
 
-Pass options through pre-commit with `args`:
+Pass options through `pre-commit` with `args`:
 
 ```yaml
       - id: sentence-lines
