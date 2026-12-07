@@ -40,15 +40,15 @@ INDENTED = CUT_OFF.replace('\nBody"\n', '\n   Body"\n')
 @pytest.mark.parametrize(
     ("text", "message"),
     [
-        pytest.param(CUT_OFF, "line 3: code block ends before line 7", id="list-item"),
+        pytest.param(CUT_OFF, "line 3: SL003 code block ends before line 7", id="list-item"),
         pytest.param(
             "> ```bash\n> one\ntwo\n> ```\n",
-            "line 1: code block ends before line 3",
+            "line 1: SL003 code block ends before line 3",
             id="block-quote-line-without-marker",
         ),
         pytest.param(
             "---\ntitle: x\n---\n\n- Item:\n\n  ```\n  code\ncut\n  ```\n",
-            "line 7: code block ends before line 9",
+            "line 7: SL003 code block ends before line 9",
             id="after-front-matter",
         ),
     ],
@@ -108,7 +108,7 @@ def test_broken_file_is_left_alone_and_the_others_are_still_fixed(tmp_path, caps
     # Left alone, so the lines of the last code block are never joined.
     assert broken.read_text(encoding="utf-8") == CUT_OFF
     assert clean.read_text(encoding="utf-8") == "One.\nTwo.\n"
-    assert f"{broken}: line 3: code block ends before line 7" in capsys.readouterr().err
+    assert f"{broken}:3: SL003 code block ends before line 7" in capsys.readouterr().err
 
 
 def test_broken_file_under_check_is_an_error(tmp_path, capsys):
@@ -116,4 +116,4 @@ def test_broken_file_under_check_is_an_error(tmp_path, capsys):
     broken.write_text(CUT_OFF, encoding="utf-8")
     assert main(["--check", str(broken)]) == 2
     assert broken.read_text(encoding="utf-8") == CUT_OFF
-    assert f"{broken}: line 3: code block ends before line 7" in capsys.readouterr().err
+    assert f"{broken}:3: SL003 code block ends before line 7" in capsys.readouterr().err

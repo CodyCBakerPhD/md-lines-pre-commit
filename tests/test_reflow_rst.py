@@ -18,9 +18,9 @@ def test_wrapped_sentence_is_joined_and_sentences_are_split():
 
 def test_problems_report_original_line_numbers():
     result = reflow(text="Title\n=====\n\nOne\nwrapped. Two.\n", markup="rst")
-    assert [(p.line, p.message) for p in result.problems] == [
-        (4, "sentence is wrapped onto line 5"),
-        (4, "line holds 2 sentences"),
+    assert [(p.line, p.code, p.message) for p in result.problems] == [
+        (4, "SL001", "sentence is wrapped onto line 5"),
+        (4, "SL002", "line holds 2 sentences"),
     ]
 
 

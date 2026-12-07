@@ -2,7 +2,7 @@
 
 {markup}`markdown`
 
-Reported as `code block ends before line N without a closing fence, check the indentation or the > marker there`.
+Reported as `SL003 code block ends before line N without a closing fence, check the indentation or the > marker there`.
 Not fixed.
 The file is left as it is, and the hook exits with status 2.
 

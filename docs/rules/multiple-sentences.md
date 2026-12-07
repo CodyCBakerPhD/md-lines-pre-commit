@@ -2,7 +2,7 @@
 
 {markup}`markdown,rst`
 
-Reported as `line holds N sentences`.
+Reported as `SL002 line holds N sentences`.
 Fixed by splitting the line.
 
 ## What it does

@@ -2,7 +2,7 @@
 
 {markup}`markdown,rst`
 
-Reported as `sentence is wrapped onto line N`.
+Reported as `SL001 sentence is wrapped onto line N`.
 Fixed by joining the lines.
 
 ## What it does
