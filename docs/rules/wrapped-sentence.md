@@ -43,7 +43,9 @@ violets are blue,
 and this line is joined.
 ```
 
-Tests: {test}`test_sl001_wrapped_sentence.py::test_hard_line_breaks_are_kept`
+Tests:
+
+- {test}`test_sl001_wrapped_sentence.py::test_hard_line_breaks_are_kept`
 
 ### A different reStructuredText document
 
@@ -56,7 +58,10 @@ A join that would turn the paragraph into a section title or a list is skipped.
 and continues.
 ```
 
-Tests: {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-list]`, {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-title]`
+Tests:
+
+- {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-list]`
+- {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-title]`
 
 ## Options
 

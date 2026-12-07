@@ -103,7 +103,11 @@ One. Two.
 echo "no closing fence"
 ````
 
-Tests: {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-at-the-end]`, {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-then-blank-lines]`, {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[empty-unclosed]`
+Tests:
+
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-at-the-end]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[unclosed-then-blank-lines]`
+- {test}`test_sl003_cut_off_code_block.py::test_code_block_that_does_not_end_early_is_allowed[empty-unclosed]`
 
 ## Known problems
 

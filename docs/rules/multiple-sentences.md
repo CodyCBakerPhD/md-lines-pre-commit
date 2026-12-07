@@ -44,7 +44,10 @@ The built-in list holds Latin abbreviations such as `e.g.` and `etc.`, cross ref
 Use a parser, e.g. Docutils. See Fig. 2 for the result.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_custom_abbreviations`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_custom_abbreviations`
 
 ### Initials and dotted abbreviations
 
@@ -54,7 +57,10 @@ A single letter with a period, or several in a row, does not end a sentence.
 Written by J. Smith in the U.S. Army. It was revised later.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_dotted_abbreviations_are_detected_without_the_list`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_dotted_abbreviations_are_detected_without_the_list`
 
 ### Ellipses
 
@@ -64,7 +70,9 @@ An ellipsis does not end a sentence.
 Wait... What happened next? Nobody knows.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_ellipsis_neither_splits_nor_joins`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_ellipsis_neither_splits_nor_joins`
 
 ### Enumerators
 
@@ -74,7 +82,10 @@ An enumerator at the start of a line, such as `1.`, `4a.` or `#.`, does not end 
 4a. Run the tests. Then commit.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence`, {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence_in_rst`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence`
+- {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence_in_rst`
 
 ### Code, links, URLs and math
 
@@ -84,7 +95,10 @@ Punctuation inside inline code, link destinations, autolinks, inline HTML, bare 
 Run `make. Then` first. See [the docs](https://example.com/a. B.html) for more.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_punctuation_inside_inline_constructs_is_ignored`, {test}`test_sl002_multiple_sentences.py::test_inline_markup_in_rst`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_punctuation_inside_inline_constructs_is_ignored`
+- {test}`test_sl002_multiple_sentences.py::test_inline_markup_in_rst`
 
 ### Bold lead-ins
 
@@ -94,7 +108,9 @@ A bold lead-in such as `**Note.**` stays attached to the sentence it introduces.
 **Note.** This stays with the label. This does not.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`
 
 ### Open brackets and emphasis
 
@@ -104,7 +120,10 @@ No split happens while a bracket, a parenthesis or a bold marker is still open.
 (A remark. Still the same remark.) After it.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_bracket_opened_on_the_previous_line_does_not_prevent_splits`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_bracket_opened_on_the_previous_line_does_not_prevent_splits`
 
 ### Trailing parentheticals
 
@@ -114,7 +133,10 @@ A parenthetical at the end of a line stays with the sentence before it, unless i
 Fixed a bug. Added a feature. ([#1](https://example.com/pull/1))
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence`, {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_reference_stays_in_rst`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence`
+- {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_reference_stays_in_rst`
 
 ### List items
 
@@ -125,7 +147,10 @@ Sentences inside list items stay on the item's line, unless `--split-lists` is g
 - Second item.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines`, {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines_in_rst`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines`
+- {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines_in_rst`
 
 ### A different reStructuredText document
 
@@ -137,7 +162,9 @@ A split that would start a new item of an enumerated list in reStructuredText is
 more words.
 ```
 
-Tests: {test}`test_sl002_multiple_sentences.py::test_split_that_would_change_the_structure_is_skipped_in_rst[split-would-make-a-second-item]`
+Tests:
+
+- {test}`test_sl002_multiple_sentences.py::test_split_that_would_change_the_structure_is_skipped_in_rst[split-would-make-a-second-item]`
 
 ## Options
 
