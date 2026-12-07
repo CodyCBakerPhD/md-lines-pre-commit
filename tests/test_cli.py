@@ -18,7 +18,7 @@ def test_rewrites_and_exits_one(tmp_path, capsys):
     assert main([str(path)]) == 1
     assert path.read_text() == "One.\nTwo.\n"
     out = capsys.readouterr().out
-    assert f"{path}:1: line holds 2 sentences" in out
+    assert f"{path}:1: SL002 line holds 2 sentences" in out
     assert "1 file rewritten" in out
 
 

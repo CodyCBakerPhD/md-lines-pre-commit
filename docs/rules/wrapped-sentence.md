@@ -8,7 +8,7 @@
 :caption: Reported as
 :class: rule-message
 
-sentence is wrapped onto line N
+SL001 sentence is wrapped onto line N
 ```
 
 ## What it does

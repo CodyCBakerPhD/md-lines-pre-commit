@@ -18,6 +18,15 @@ from . import globals as g
 from . import rst
 from .models import Options, Paragraph, Problem, Result
 
+
+class _ProblemError(ValueError):
+    """A problem that keeps a text from being reflowed at all."""
+
+    def __init__(self, problem: Problem, /) -> None:
+        super().__init__(f"line {problem.line}: {problem.code} {problem.message}")
+        self.problem = problem
+
+
 # A paragraph, the lines that replace it and the problems that were found in it.
 type _Edit = tuple[Paragraph, list[str], list[Problem]]
 
@@ -138,9 +147,13 @@ def _check_code_block(*, token: markdown_it.token.Token, lines: list[str]) -> No
     is_closed = end - start == token.content.count("\n") + 2
     following = next((index for index in range(end, len(lines)) if lines[index].strip()), None)
     if not is_closed and following is not None:
-        raise ValueError(
-            f"line {start + 1}: code block ends before line {following + 1} "
-            "without a closing fence, check the indentation or the > marker there"
+        raise _ProblemError(
+            Problem(
+                line=start + 1,
+                code=g.CUT_OFF_CODE_BLOCK,
+                message=f"code block ends before line {following + 1} without a closing fence, "
+                "check the indentation or the > marker there",
+            )
         )
 
 
@@ -235,6 +248,7 @@ def _reflow_paragraph(
             problems.append(
                 Problem(
                     line=paragraph.start + first_offset + 1,
+                    code=g.WRAPPED_SENTENCE,
                     message=f"sentence is wrapped onto line {paragraph.start + offset + 1}",
                 )
             )
@@ -254,6 +268,7 @@ def _reflow_paragraph(
             problems.append(
                 Problem(
                     line=paragraph.start + offset + 1,
+                    code=g.MULTIPLE_SENTENCES,
                     message=f"line holds {len(sentences)} sentences",
                 )
             )

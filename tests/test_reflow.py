@@ -43,9 +43,9 @@ def test_break_after_a_sentence_end_is_kept_whatever_else_is_asked():
 
 def test_problems_report_original_line_numbers():
     result = reflow(text="Intro\n\nOne\nwrapped. Two.\n")
-    assert [(p.line, p.message) for p in result.problems] == [
-        (3, "sentence is wrapped onto line 4"),
-        (3, "line holds 2 sentences"),
+    assert [(p.line, p.code, p.message) for p in result.problems] == [
+        (3, "SL001", "sentence is wrapped onto line 4"),
+        (3, "SL002", "line holds 2 sentences"),
     ]
 
 

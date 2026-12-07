@@ -44,6 +44,10 @@ classes:
         description: 1-based line number in the original file.
         range: integer
         required: true
+      code:
+        description: The short code of the rule that was broken, such as SL002.
+        range: string
+        required: true
       message:
         description: What was wrong on that line.
         range: string

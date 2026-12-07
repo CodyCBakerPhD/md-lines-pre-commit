@@ -9,7 +9,7 @@ import sys
 from ._version import __version__
 from .globals import DEFAULT_ABBREVIATIONS, SUFFIX_MARKUPS, Markup
 from .models import Options
-from .reflow import reflow
+from .reflow import _ProblemError, reflow
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -125,6 +125,11 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
             markup = _markup_of(path)
             original = _read(path)
             result = reflow(text=original, options=options, markup=markup)
+        except _ProblemError as error:
+            problem = error.problem
+            print(f"{path}:{problem.line}: {problem.code} {problem.message}", file=sys.stderr)
+            errors += 1
+            continue
         except (OSError, ValueError) as error:
             print(f"{path}: {error}", file=sys.stderr)
             errors += 1
@@ -134,7 +139,7 @@ def main(argv: collections.abc.Sequence[str] | None = None, /) -> int:
         changed += 1
         if not args.quiet:
             for problem in result.problems:
-                print(f"{path}:{problem.line}: {problem.message}")
+                print(f"{path}:{problem.line}: {problem.code} {problem.message}")
         if args.diff:
             sys.stdout.writelines(
                 difflib.unified_diff(

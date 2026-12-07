@@ -18,6 +18,9 @@
 - An abbreviation given to `--abbreviations` or `--abbreviations-file`, or to `Options`, no longer needs its trailing period, and matches in any letter case. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
 - `--keep-breaks-after` adds to the characters a line break is kept after, instead of replacing them, so `--keep-breaks-after ';'` is enough to keep breaks after semicolons.
   A break after `.`, `!` or `?` is always kept. ([#24](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/24))
+- Every message names the rule it reports by its code, as in `a.md:1: SL002 line holds 2 sentences`.
+  A fenced code block that ends early is reported in the same form, as `a.md:3: SL003 code block ends before line 5 ...`.
+  `Problem` has a new `code` field. ([#26](https://github.com/CodyCBakerPhD/md-lines-pre-commit/pull/26))
 
 ### 🐛 Bug Fix
 

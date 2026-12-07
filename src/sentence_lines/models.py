@@ -113,6 +113,7 @@ class Problem(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = SENTENCE_LINES.Problem
 
     line: int = None
+    code: str = None
     message: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -120,6 +121,11 @@ class Problem(YAMLRoot):
             self.MissingRequiredField("line")
         if not isinstance(self.line, int):
             self.line = int(self.line)
+
+        if self._is_empty(self.code):
+            self.MissingRequiredField("code")
+        if not isinstance(self.code, str):
+            self.code = str(self.code)
 
         if self._is_empty(self.message):
             self.MissingRequiredField("message")
@@ -227,6 +233,9 @@ slots.options__abbreviations = Slot(uri=SENTENCE_LINES.abbreviations, name="opti
 
 slots.problem__line = Slot(uri=SENTENCE_LINES.line, name="problem__line", curie=SENTENCE_LINES.curie('line'),
                    model_uri=SENTENCE_LINES.problem__line, domain=None, range=int)
+
+slots.problem__code = Slot(uri=SENTENCE_LINES.code, name="problem__code", curie=SENTENCE_LINES.curie('code'),
+                   model_uri=SENTENCE_LINES.problem__code, domain=None, range=str)
 
 slots.problem__message = Slot(uri=SENTENCE_LINES.message, name="problem__message", curie=SENTENCE_LINES.curie('message'),
                    model_uri=SENTENCE_LINES.problem__message, domain=None, range=str)

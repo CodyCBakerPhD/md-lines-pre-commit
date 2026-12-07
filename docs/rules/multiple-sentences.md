@@ -8,7 +8,7 @@
 :caption: Reported as
 :class: rule-message
 
-line holds N sentences
+SL002 line holds N sentences
 ```
 
 ## What it does

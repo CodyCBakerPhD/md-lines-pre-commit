@@ -9,6 +9,11 @@ import markdown_it
 
 from .models import Options
 
+#: The short code of each rule, as on its page in the documentation.
+WRAPPED_SENTENCE = "SL001"
+MULTIPLE_SENTENCES = "SL002"
+CUT_OFF_CODE_BLOCK = "SL003"
+
 #: The markup languages a file can be written in.
 Markup = typing.Literal["markdown", "rst"]
 #: The markup of each supported file name suffix, matched in any letter case. These are the
