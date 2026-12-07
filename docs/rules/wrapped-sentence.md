@@ -1,5 +1,7 @@
 # wrapped-sentence (SL001)
 
+{markup}`markdown,rst`
+
 Reported as `sentence is wrapped onto line N`.
 Fixed by joining the lines.
 

@@ -1,4 +1,4 @@
-"""Sphinx extension for the rule pages: an ``example`` directive and a ``test`` role.
+"""Sphinx extension for the rule pages: an ``example`` directive, a ``test`` and a ``markup`` role.
 
 The ``example`` directive runs ``sentence-lines`` on its content while the docs are built and shows
 the file before and after, so an example always shows what the hook really does. Its argument is
@@ -11,6 +11,9 @@ case id in brackets, at the line of that ``pytest.param``. For example
 ``{test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
 The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
 fails the build on Read the Docs.
+
+The ``markup`` role shows a badge for each markup, set apart for those a rule applies to, as in
+``{markup}`markdown,rst``` or ``{markup}`markdown```.
 """
 
 import ast
@@ -36,6 +39,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # On Read the Docs, link to the commit that was built, so that the line numbers stay right.
 REF = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH", "main")
 LANGUAGES = {".md": "markdown", ".rst": "rst"}
+# The markups a rule can apply to, with the labels of their badges, in the order shown.
+MARKUPS = {"markdown": "Markdown", "rst": "reST"}
 
 logger = sphinx.util.logging.getLogger(__name__)
 
@@ -166,7 +171,23 @@ class TestLink(sphinx.util.docutils.SphinxRole):
         return [docutils.nodes.reference(self.rawtext, "", label, refuri=url)], []
 
 
+class MarkupBadges(sphinx.util.docutils.SphinxRole):
+    def run(self) -> tuple[list[docutils.nodes.Node], list[docutils.nodes.system_message]]:
+        applies = {name.strip() for name in self.text.split(",")}
+        unknown = applies - MARKUPS.keys()
+        if unknown:
+            logger.warning(
+                "unknown markup %s", ", ".join(sorted(unknown)), location=self.get_location()
+            )
+        group = docutils.nodes.inline(classes=["markup-badges"])
+        for name, label in MARKUPS.items():
+            state = "applies" if name in applies else "does-not-apply"
+            group += docutils.nodes.inline(label, label, classes=["markup-badge", state])
+        return [group], []
+
+
 def setup(app: sphinx.application.Sphinx, /) -> dict[str, bool]:
     app.add_directive("example", Example)
     app.add_role("test", TestLink())
+    app.add_role("markup", MarkupBadges())
     return {"parallel_read_safe": True, "parallel_write_safe": True}
