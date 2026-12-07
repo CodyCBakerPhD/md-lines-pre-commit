@@ -1,4 +1,4 @@
-/* The markups a rule applies to, as pills: filled where it applies, muted and struck where not.
+/* The markups a rule applies to, as filled pills. A markup it does not apply to has no pill.
    Each markup has its own color, the theme's primary for Markdown and secondary for reST. */
 .markup-badges {
   display: inline-flex;
@@ -12,6 +12,8 @@
   --markup-color: var(--pst-color-primary);
   border: 1px solid var(--markup-color);
   border-radius: 1em;
+  background-color: var(--markup-color);
+  color: var(--pst-color-background);
   font-size: 0.8em;
   font-weight: 600;
   line-height: 1.5;
@@ -20,17 +22,6 @@
 
 .markup-badge.rst {
   --markup-color: var(--pst-color-secondary);
-}
-
-.markup-badge.applies {
-  background-color: var(--markup-color);
-  color: var(--pst-color-background);
-}
-
-.markup-badge.does-not-apply {
-  border-color: var(--pst-color-border);
-  color: var(--pst-color-text-muted);
-  text-decoration: line-through;
 }
 
 /* Whether the hook fixes what a rule reports: filled green where it does, a muted outline where not. */
