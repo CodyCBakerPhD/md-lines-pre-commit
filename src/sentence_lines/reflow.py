@@ -211,7 +211,8 @@ def _continues_sentence(*, content: str, options: Options) -> bool:
     if _ends_with_hard_break(content):
         return False
     stripped = content.rstrip().rstrip(g.TRAILING_CLOSERS)
-    return not stripped.endswith(tuple(options.keep_breaks_after or ""))
+    kept_after = g.SENTENCE_ENDINGS + (options.keep_breaks_after or "")
+    return not stripped.endswith(tuple(kept_after))
 
 
 def _reflow_paragraph(

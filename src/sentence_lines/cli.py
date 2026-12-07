@@ -44,9 +44,12 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--keep-breaks-after",
-        default=".!?",
+        default="",
         metavar="CHARS",
-        help="keep an existing line break after any of these characters (default: %(default)r)",
+        help=(
+            "also keep an existing line break after any of these characters, such as ';' "
+            "(a break after '.', '!' or '?' is always kept)"
+        ),
     )
     parser.add_argument(
         "--abbreviations",

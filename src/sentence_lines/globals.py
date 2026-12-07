@@ -98,6 +98,9 @@ DEFAULT_ABBREVIATIONS: frozenset[str] = frozenset(
     }
 )
 
+#: The punctuation that ends a sentence. A line break after it is always kept.
+SENTENCE_ENDINGS = ".!?"
+
 # Closing characters that may follow the punctuation that ends a sentence or a line.
 TRAILING_CLOSERS = "\"')]*_`\u2019\u201d"
 # Characters that may begin a new sentence after the punctuation and whitespace.
