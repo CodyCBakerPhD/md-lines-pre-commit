@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v1.1.0
+
 ### 🚀 Enhancement
 
 - The hook now runs on Python 3.11 and 3.12, so `pre-commit` no longer fails to install it under a Python older than 3.13.
