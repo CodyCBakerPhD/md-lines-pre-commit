@@ -39,6 +39,7 @@ With one sentence per line, the diff shows the sentence that changed, and a revi
 
 A period after a common abbreviation does not end a sentence.
 The built-in list holds Latin abbreviations such as `e.g.` and `etc.`, cross references such as `Fig.` and `No.`, titles such as `Dr.`, and month names.
+To add your own or replace the list, see [Abbreviations](../options.md#abbreviations) on the Options page.
 
 ```{example}
 Use a parser, e.g. Docutils. See Fig. 2 for the result.
