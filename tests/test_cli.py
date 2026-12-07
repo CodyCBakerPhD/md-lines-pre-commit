@@ -58,19 +58,6 @@ def test_options_are_passed_through(tmp_path):
     assert path.read_text() == "- One.\n  Two.\n\nSee Chap. Three.\n"
 
 
-@pytest.mark.parametrize("word", ["chap.", "chap", "Chap  # with a comment"])
-def test_abbreviations_file(tmp_path, word):
-    words = write(tmp_path, "abbr.txt", f"# comment\n{word}\n\n")
-    path = write(tmp_path, "a.md", "See Chap. Three.\n")
-    assert main(["--abbreviations-file", str(words), str(path)]) == 0
-
-
-def test_no_default_abbreviations(tmp_path):
-    path = write(tmp_path, "a.md", "Use etc. Python.\n")
-    assert main(["--no-default-abbreviations", str(path)]) == 1
-    assert path.read_text() == "Use etc.\nPython.\n"
-
-
 # A definition list in reStructuredText, but one wrapped paragraph in Markdown.
 DEFINITION = "term\n   Definition one. Two.\n"
 AS_RST = "term\n   Definition one.\n   Two.\n"

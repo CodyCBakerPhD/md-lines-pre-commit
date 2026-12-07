@@ -38,7 +38,7 @@ The built-in list holds Latin abbreviations such as `e.g.` and `etc.`, cross ref
 Use a parser, e.g. Docutils. See Fig. 2 for the result.
 ```
 
-Tests: {test}`test_reflow.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_reflow.py::test_custom_abbreviations`
+Tests: {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_custom_abbreviations`
 
 ### Initials and dotted abbreviations
 
@@ -48,7 +48,7 @@ A single letter with a period, or several in a row, does not end a sentence.
 Written by J. Smith in the U.S. Army. It was revised later.
 ```
 
-Tests: {test}`test_reflow.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_reflow.py::test_dotted_abbreviations_are_detected_without_the_list`
+Tests: {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_dotted_abbreviations_are_detected_without_the_list`
 
 ### Ellipses
 
@@ -58,7 +58,7 @@ An ellipsis does not end a sentence.
 Wait... What happened next? Nobody knows.
 ```
 
-Tests: {test}`test_reflow.py::test_ellipsis_neither_splits_nor_joins`
+Tests: {test}`test_sl002_multiple_sentences.py::test_ellipsis_neither_splits_nor_joins`
 
 ### Enumerators
 
@@ -68,7 +68,7 @@ An enumerator at the start of a line, such as `1.`, `4a.` or `#.`, does not end 
 4a. Run the tests. Then commit.
 ```
 
-Tests: {test}`test_reflow.py::test_enumerator_at_line_start_is_not_a_sentence`, {test}`test_reflow_rst.py::test_enumerator_at_line_start_is_not_a_sentence`
+Tests: {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence`, {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence_in_rst`
 
 ### Code, links, URLs and math
 
@@ -78,7 +78,7 @@ Punctuation inside inline code, link destinations, autolinks, inline HTML, bare 
 Run `make. Then` first. See [the docs](https://example.com/a. B.html) for more.
 ```
 
-Tests: {test}`test_reflow.py::test_punctuation_inside_inline_constructs_is_ignored`, {test}`test_reflow_rst.py::test_inline_markup`
+Tests: {test}`test_sl002_multiple_sentences.py::test_punctuation_inside_inline_constructs_is_ignored`, {test}`test_sl002_multiple_sentences.py::test_inline_markup_in_rst`
 
 ### Bold lead-ins
 
@@ -88,7 +88,7 @@ A bold lead-in such as `**Note.**` stays attached to the sentence it introduces.
 **Note.** This stays with the label. This does not.
 ```
 
-Tests: {test}`test_reflow.py::test_bold_label_and_unbalanced_markup_do_not_split`
+Tests: {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`
 
 ### Open brackets and emphasis
 
@@ -98,7 +98,7 @@ No split happens while a bracket, a parenthesis or a bold marker is still open.
 (A remark. Still the same remark.) After it.
 ```
 
-Tests: {test}`test_reflow.py::test_bold_label_and_unbalanced_markup_do_not_split`, {test}`test_reflow.py::test_bracket_opened_on_the_previous_line_does_not_prevent_splits`
+Tests: {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`, {test}`test_sl002_multiple_sentences.py::test_bracket_opened_on_the_previous_line_does_not_prevent_splits`
 
 ### Trailing parentheticals
 
@@ -108,7 +108,7 @@ A parenthetical at the end of a line stays with the sentence before it, unless i
 Fixed a bug. Added a feature. ([#1](https://example.com/pull/1))
 ```
 
-Tests: {test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence`, {test}`test_reflow_rst.py::test_trailing_parenthetical_reference_stays`
+Tests: {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence`, {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_reference_stays_in_rst`
 
 ### List items
 
@@ -119,7 +119,7 @@ Sentences inside list items stay on the item's line, unless `--split-lists` is g
 - Second item.
 ```
 
-Tests: {test}`test_reflow.py::test_list_items_keep_sentences_but_join_wrapped_lines`, {test}`test_reflow_rst.py::test_list_items_keep_sentences_but_join_wrapped_lines`
+Tests: {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines`, {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines_in_rst`
 
 ### A different reStructuredText document
 
@@ -131,7 +131,7 @@ A split that would start a new item of an enumerated list in reStructuredText is
 more words.
 ```
 
-Tests: {test}`test_reflow_rst.py::test_reflow_that_would_change_the_structure_is_skipped[split-would-make-a-second-item]`
+Tests: {test}`test_sl002_multiple_sentences.py::test_split_that_would_change_the_structure_is_skipped_in_rst[split-would-make-a-second-item]`
 
 ## Options
 
@@ -154,15 +154,37 @@ See Chap. Three for details. Then continue.
 
 ## Tests
 
-- {test}`test_reflow.py::test_two_sentences_are_split`
-- {test}`test_reflow.py::test_idempotent_on_its_own_output`
-- {test}`test_reflow.py::test_closing_quotes_and_parentheses_after_punctuation`
-- {test}`test_reflow.py::test_lowercase_after_period_does_not_split`
-- {test}`test_reflow.py::test_block_quote_keeps_marker_on_new_lines`
-- {test}`test_reflow.py::test_split_lists_option_splits_inside_items_with_matching_indent`
-- {test}`test_reflow.py::test_nested_list_and_loose_item_paragraph`
-- {test}`test_reflow.py::test_list_inside_block_quote`
-- {test}`test_reflow_rst.py::test_new_lines_stay_in_the_body_of_their_marker`
-- {test}`test_reflow_rst.py::test_split_sentences_by_markup`
-- {test}`test_cli.py::test_abbreviations_file`
-- {test}`test_cli.py::test_no_default_abbreviations`
+All of this rule's tests are in [`tests/test_sl002_multiple_sentences.py`](https://github.com/CodyCBakerPhD/sentence-lines-pre-commit/blob/main/tests/test_sl002_multiple_sentences.py).
+
+- {test}`test_sl002_multiple_sentences.py::test_two_sentences_are_split`
+- {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines`
+- {test}`test_sl002_multiple_sentences.py::test_split_lists_option_splits_inside_items_with_matching_indent`
+- {test}`test_sl002_multiple_sentences.py::test_nested_list_and_loose_item_paragraph`
+- {test}`test_sl002_multiple_sentences.py::test_block_quote_keeps_marker_on_new_lines`
+- {test}`test_sl002_multiple_sentences.py::test_list_inside_block_quote`
+- {test}`test_sl002_multiple_sentences.py::test_punctuation_inside_inline_constructs_is_ignored`
+- {test}`test_sl002_multiple_sentences.py::test_abbreviations_initials_and_numbers_do_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_custom_abbreviations`
+- {test}`test_sl002_multiple_sentences.py::test_custom_abbreviation_needs_no_period_and_ignores_case`
+- {test}`test_sl002_multiple_sentences.py::test_dotted_abbreviations_are_detected_without_the_list`
+- {test}`test_sl002_multiple_sentences.py::test_bold_label_and_unbalanced_markup_do_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_bracket_opened_on_the_previous_line_does_not_prevent_splits`
+- {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence`
+- {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_in_split_list_items`
+- {test}`test_sl002_multiple_sentences.py::test_closing_quotes_and_parentheses_after_punctuation`
+- {test}`test_sl002_multiple_sentences.py::test_ellipsis_neither_splits_nor_joins`
+- {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence`
+- {test}`test_sl002_multiple_sentences.py::test_lowercase_after_period_does_not_split`
+- {test}`test_sl002_multiple_sentences.py::test_new_lines_stay_in_the_body_of_their_marker_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_list_items_keep_sentences_but_join_wrapped_lines_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_split_lists_option_splits_inside_items_with_matching_indent_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_inline_markup_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_split_sentences_by_markup`
+- {test}`test_sl002_multiple_sentences.py::test_enumerator_at_line_start_is_not_a_sentence_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_reference_stays_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_literal_block_marker_stays_on_the_last_sentence_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_header_paragraph_in_source_order_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_abbreviations_file`
+- {test}`test_sl002_multiple_sentences.py::test_no_default_abbreviations`
+- {test}`test_sl002_multiple_sentences.py::test_split_that_would_change_the_structure_is_skipped_in_rst`
+- {test}`test_sl002_multiple_sentences.py::test_two_sentences_are_split_in_rst`

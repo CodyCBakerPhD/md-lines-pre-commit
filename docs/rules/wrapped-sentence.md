@@ -37,7 +37,7 @@ violets are blue,
 and this line is joined.
 ```
 
-Tests: {test}`test_reflow.py::test_hard_line_breaks_are_kept`
+Tests: {test}`test_sl001_wrapped_sentence.py::test_hard_line_breaks_are_kept`
 
 ### A different reStructuredText document
 
@@ -50,7 +50,7 @@ A join that would turn the paragraph into a section title or a list is skipped.
 and continues.
 ```
 
-Tests: {test}`test_reflow_rst.py::test_reflow_that_would_change_the_structure_is_skipped[join-would-make-a-list]`, {test}`test_reflow_rst.py::test_reflow_that_would_change_the_structure_is_skipped[join-would-make-a-title]`
+Tests: {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-list]`, {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst[join-would-make-a-title]`
 
 ## Options
 
@@ -66,12 +66,16 @@ onto a third line.
 
 ## Tests
 
-- {test}`test_reflow.py::test_wrapped_sentence_is_joined`
-- {test}`test_reflow.py::test_existing_break_after_sentence_end_is_kept`
-- {test}`test_reflow.py::test_continuation_line_starting_with_link_is_joined`
-- {test}`test_reflow.py::test_list_items_keep_sentences_but_join_wrapped_lines`
-- {test}`test_reflow.py::test_lazy_continuation_belongs_to_the_list_item`
-- {test}`test_reflow.py::test_lazy_block_quote_continuation_gains_marker`
-- {test}`test_reflow.py::test_break_after_semicolon_is_joined_by_default_and_kept_when_asked`
-- {test}`test_reflow.py::test_problems_report_original_line_numbers`
-- {test}`test_reflow_rst.py::test_wrapped_sentence_is_joined_and_sentences_are_split`
+All of this rule's tests are in [`tests/test_sl001_wrapped_sentence.py`](https://github.com/CodyCBakerPhD/sentence-lines-pre-commit/blob/main/tests/test_sl001_wrapped_sentence.py).
+
+- {test}`test_sl001_wrapped_sentence.py::test_wrapped_sentence_is_joined`
+- {test}`test_sl001_wrapped_sentence.py::test_existing_break_after_sentence_end_is_kept`
+- {test}`test_sl001_wrapped_sentence.py::test_break_after_semicolon_is_joined_by_default_and_kept_when_asked`
+- {test}`test_sl001_wrapped_sentence.py::test_break_after_a_sentence_end_is_kept_whatever_else_is_asked`
+- {test}`test_sl001_wrapped_sentence.py::test_hard_line_breaks_are_kept`
+- {test}`test_sl001_wrapped_sentence.py::test_continuation_line_starting_with_link_is_joined`
+- {test}`test_sl001_wrapped_sentence.py::test_lazy_block_quote_continuation_gains_marker`
+- {test}`test_sl001_wrapped_sentence.py::test_lazy_continuation_belongs_to_the_list_item`
+- {test}`test_sl001_wrapped_sentence.py::test_line_starting_with_greater_than_is_text_in_rst`
+- {test}`test_sl001_wrapped_sentence.py::test_join_that_would_change_the_structure_is_skipped_in_rst`
+- {test}`test_sl001_wrapped_sentence.py::test_wrapped_sentence_is_joined_in_rst`

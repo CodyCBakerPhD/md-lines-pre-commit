@@ -19,6 +19,9 @@ The hook checks this repository's own Markdown through [`.pre-commit-config.yaml
 - [`src/sentence_lines/rst.py`](../../src/sentence_lines/rst.py) finds the paragraphs of a reStructuredText document with docutils, and describes its structure so that a reflow can be checked against it.
 - [`docs/`](..) holds the [documentation site](https://sentence-lines-pre-commit.readthedocs.io/en/latest/), and [`docs/_ext/rule_docs.py`](../_ext/rule_docs.py) the Sphinx extension behind its rule pages.
   This page lives in `docs/development/`, which the site leaves out, so it is read here on GitHub.
+- [`tests/`](../../tests) has one module per rule, named after its code and name, such as [`test_sl002_multiple_sentences.py`](../../tests/test_sl002_multiple_sentences.py), with the tests for every markup the rule applies to.
+  Each rule page in the docs lists the tests of its module.
+  [`test_scope.py`](../../tests/test_scope.py) covers where the rules apply, [`test_reflow.py`](../../tests/test_reflow.py) what every reflow does whatever the rule, and [`test_cli.py`](../../tests/test_cli.py) the command.
 - `__version__` is read from the installed package metadata, so `pyproject.toml` is the only place the version is written.
 
 After changing the schema, regenerate the model:

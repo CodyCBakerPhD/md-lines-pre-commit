@@ -8,7 +8,7 @@ when there is an argument, and when the command refuses the file, since there is
 
 The ``test`` role links to a test in ``tests/`` on GitHub, at the line of the function or, with a
 case id in brackets, at the line of that ``pytest.param``. For example
-``{test}`test_reflow.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
+``{test}`test_sl002_multiple_sentences.py::test_trailing_parenthetical_stays_unless_it_is_a_sentence[plain]```.
 The link reads as written, like a pytest node id. A test that cannot be found is a warning, which
 fails the build on Read the Docs.
 
