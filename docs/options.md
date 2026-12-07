@@ -7,9 +7,9 @@
 | `--quiet` | off | Do not list the problems found. |
 | `--split-lists` | off | Split sentences inside list items as well.<br><br>See [multiple-sentences](rules/multiple-sentences.md#options). |
 | `--keep-breaks-after CHARS` | none | Also keep an existing line break after any of these characters, as always after `.`, `!` and `?`.<br><br>See [wrapped-sentence](rules/wrapped-sentence.md#options). |
-| `--abbreviations LIST` | none | Comma-separated abbreviations that do not end a sentence, added to the built-in list. The trailing period is optional.<br><br>See [Abbreviations](#abbreviations). |
-| `--abbreviations-file PATH` | none | File with one such abbreviation per line. Blank lines and `#` comments are ignored.<br><br>See [Abbreviations](#abbreviations). |
-| `--no-default-abbreviations` | off | Start from an empty abbreviation list.<br><br>See [Abbreviations](#abbreviations). |
+| `--abbreviations LIST` | none | Comma-separated abbreviations that do not end a sentence, added to the built-in list. The trailing period is optional. |
+| `--abbreviations-file PATH` | none | File with one such abbreviation per line. Blank lines and `#` comments are ignored. |
+| `--no-default-abbreviations` | off | Start from an empty abbreviation list. |
 
 Pass options through `pre-commit` with `args`:
 
