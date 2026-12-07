@@ -1,6 +1,6 @@
 # sentence-lines
 
-A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown or reStructuredText file on its own line.
+A [`pre-commit`](https://pre-commit.com) hook that puts each sentence of a Markdown or reStructuredText file on its own line.
 
 Wrapped sentences are joined back onto one line, and lines that hold several sentences are split, so diffs and reviews work sentence by sentence.
 
@@ -86,7 +86,7 @@ The reflowed document is therefore parsed again, and a paragraph whose reflow wo
 | `--abbreviations-file PATH` | none | File with one such abbreviation per line; blank lines and `#` comments are ignored. |
 | `--no-default-abbreviations` | off | Start from an empty abbreviation list. |
 
-Pass options through pre-commit with `args`:
+Pass options through `pre-commit` with `args`:
 
 ```yaml
       - id: sentence-lines

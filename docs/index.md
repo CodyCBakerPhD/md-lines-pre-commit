@@ -7,7 +7,7 @@ rules/index
 options
 ```
 
-A [pre-commit](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`/`.markdown`) or reStructuredText (`.rst`/`.rest`) file on its own line.
+A [`pre-commit`](https://pre-commit.com) hook that puts each sentence of a Markdown (`.md`/`.markdown`) or reStructuredText (`.rst`/`.rest`) file on its own line.
 
 - Wrapped sentences are joined back onto one line.
 - Lines that hold several sentences are split.
