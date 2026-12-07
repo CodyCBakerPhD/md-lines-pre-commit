@@ -25,9 +25,5 @@ That includes paragraphs in list items, block quotes, footnotes, and the bodies 
 
 In Markdown, the hook never touches headings, code blocks, tables, HTML blocks and comments, link reference definitions, thematic breaks, or YAML and TOML front matter.
 
-Tests: {test}`test_reflow.py::test_non_prose_blocks_are_untouched`
-
 In reStructuredText, it never touches section titles, literal blocks, comments, tables, line blocks, doctest blocks, substitution definitions, hyperlink targets, figure captions, or the arguments and options of directives.
 Directives that docutils does not know, such as Sphinx's `versionadded` or `toctree`, are left alone together with their content.
-
-Tests: {test}`test_reflow_rst.py::test_non_prose_blocks_are_untouched`
